@@ -3,11 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KüchenGrammatik — Atelier de grammaire allemande</title>
+  <title>KüchenGrammatik — Atelier de grammaire allemande (A1–C1)</title>
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Polices Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -17,20 +19,20 @@
             serif: ['Fraunces', 'serif'],
           },
           colors: {
-            cream: '#FAF6F0',
-            linen: '#F2EBE0',
-            slateDark: '#26292E',
-            slateSoft: '#525866',
-            terracotta: '#C05638',
-            terracottaHover: '#A8472B',
-            sage: '#4A6B5D',
-            sageLight: '#E6EFEA',
-            mustard: '#C9932B',
-            mustardLight: '#FBF3E0',
-            plum: '#6E4F7D',
-            plumLight: '#F2ECF5',
-            steel: '#3A5F8A',
-            steelLight: '#E8F0F8',
+            cream: '#FDFBF7',
+            linen: '#F4EFE6',
+            slateDark: '#1E293B',
+            slateSoft: '#475569',
+            terracotta: '#C2410C',
+            terracottaHover: '#9A3412',
+            sage: '#15803D',
+            sageLight: '#DCFCE7',
+            mustard: '#B45309',
+            mustardLight: '#FEF3C7',
+            plum: '#6D28D9',
+            plumLight: '#EDE9FE',
+            steel: '#1D4ED8',
+            steelLight: '#DBEAFE',
           }
         }
       }
@@ -38,9 +40,9 @@
   </script>
   <style>
     body {
-      background-color: #FAF6F0;
-      color: #26292E;
-      background-image: radial-gradient(#e6ddd0 1px, transparent 1px);
+      background-color: #FDFBF7;
+      color: #1E293B;
+      background-image: radial-gradient(#e7dfd1 1px, transparent 1px);
       background-size: 24px 24px;
     }
     .drawer-transition {
@@ -53,23 +55,22 @@
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    /* Custom subtle scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #F2EBE0; }
-    ::-webkit-scrollbar-thumb { background: #D1C5B4; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #B8A995; }
+    ::-webkit-scrollbar-track { background: #F4EFE6; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
   </style>
 </head>
 <body class="font-sans min-h-screen flex flex-col">
 
-  <!-- Message Toast / Notification (remplace alert) -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slateDark text-cream px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 transition-all">
+  <!-- Notification Toast (remplace alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slateDark text-cream px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2">
     <span id="toast-icon">✨</span>
     <span id="toast-msg">Notification</span>
   </div>
 
-  <!-- Header Atelier -->
-  <header class="sticky top-0 z-30 bg-cream/90 backdrop-blur-md border-b border-[#E5DACB]">
+  <!-- En-tête -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-[#E5DDD0]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-terracotta text-cream flex items-center justify-center text-xl shadow-sm">
@@ -83,23 +84,27 @@
         </div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-4">
-        <!-- Compteurs de session -->
-        <div class="flex items-center gap-2 bg-white border border-[#E5DACB] rounded-xl px-3 py-1.5 shadow-sm">
-          <div class="flex items-center gap-1.5 pr-2.5 border-r border-[#E5DACB]" title="Défis réussis">
-            <span class="text-sm">✅</span>
-            <span class="text-xs text-slateSoft hidden sm:inline">Réussis</span>
-            <span id="stat-score" class="text-sm font-bold text-sage">0</span>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Compteurs persistants -->
+        <div class="flex items-center gap-2 bg-white border border-[#E5DDD0] rounded-xl px-3 py-1.5 shadow-sm text-xs sm:text-sm">
+          <div class="flex items-center gap-1.5 pr-2.5 border-r border-[#E5DDD0]" title="Défis réussis">
+            <span>✅</span>
+            <span class="text-slateSoft hidden sm:inline text-xs">Défis</span>
+            <span id="stat-score" class="font-bold text-sage">0</span>
           </div>
-          <div class="flex items-center gap-1.5" title="Série en cours">
-            <span class="text-sm">🔥</span>
-            <span class="text-xs text-slateSoft hidden sm:inline">Série</span>
-            <span id="stat-streak" class="text-sm font-bold text-terracotta">0</span>
+          <div class="flex items-center gap-1.5 pr-2.5 border-r border-[#E5DDD0]" title="Série en cours">
+            <span>🔥</span>
+            <span class="text-slateSoft hidden sm:inline text-xs">Série</span>
+            <span id="stat-streak" class="font-bold text-terracotta">0</span>
+          </div>
+          <div class="flex items-center gap-1.5" title="Leçons maîtrisées">
+            <span>🏅</span>
+            <span id="stat-lessons" class="font-bold text-slateDark">0/32</span>
           </div>
         </div>
 
         <!-- Bouton Garde-manger -->
-        <button id="open-pantry-btn" class="bg-sage hover:bg-[#3d5a4e] text-cream text-sm font-medium px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-2 transition active:scale-95">
+        <button id="open-pantry-btn" class="bg-sage hover:bg-[#166534] text-cream text-sm font-semibold px-3.5 py-2 rounded-xl shadow-sm flex items-center gap-2 transition active:scale-95">
           <span>🧺</span>
           <span class="hidden sm:inline">Garde-manger</span>
         </button>
@@ -107,118 +112,111 @@
     </div>
   </header>
 
-  <!-- Main Content -->
+  <!-- Contenu principal -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
-    <!-- Navigation par Onglets (2 Modes) -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-      <div class="inline-flex bg-linen p-1.5 rounded-2xl border border-[#E5DACB] self-start">
+    <!-- Barre d'onglets & Niveau -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="inline-flex flex-wrap bg-linen p-1.5 rounded-2xl border border-[#E5DDD0] self-start gap-1">
         <button id="tab-recipe" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-white text-slateDark shadow-sm">
-          <span>📖</span> La Recette <span class="hidden md:inline font-normal text-slateSoft text-xs">(Défis)</span>
+          <span>📖</span> La Recette
         </button>
         <button id="tab-service" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slateSoft hover:text-slateDark">
-          <span>🛎️</span> Le Service <span class="hidden md:inline font-normal text-xs opacity-75">(Impro)</span>
+          <span>🛎️</span> Le Service
+        </button>
+        <button id="tab-lessons" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slateSoft hover:text-slateDark">
+          <span>📚</span> Les Leçons
+          <span id="lessons-badge" class="text-[11px] px-1.5 py-0.5 rounded-full bg-sageLight text-sage font-bold">0/32</span>
         </button>
       </div>
 
-      <!-- Sélecteur de niveau -->
-      <div class="flex items-center gap-2">
+      <!-- Sélecteur de niveau global -->
+      <div class="flex items-center gap-2 flex-wrap">
         <span class="text-xs font-semibold uppercase tracking-wider text-slateSoft">Niveau :</span>
-        <div class="inline-flex bg-white border border-[#E5DACB] rounded-xl p-1">
+        <div class="inline-flex flex-wrap bg-white border border-[#E5DDD0] rounded-xl p-1 gap-0.5">
           <button data-level="ALL" class="level-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slateDark text-cream transition">Tous</button>
           <button data-level="A1-A2" class="level-btn px-3 py-1 rounded-lg text-xs font-semibold text-slateSoft hover:text-slateDark transition">A1–A2</button>
           <button data-level="B1" class="level-btn px-3 py-1 rounded-lg text-xs font-semibold text-slateSoft hover:text-slateDark transition">B1</button>
+          <button data-level="B2" class="level-btn px-3 py-1 rounded-lg text-xs font-semibold text-slateSoft hover:text-slateDark transition">B2</button>
+          <button data-level="C1" class="level-btn px-3 py-1 rounded-lg text-xs font-semibold text-slateSoft hover:text-slateDark transition">C1</button>
         </div>
       </div>
     </div>
 
     <!-- ======================================================== -->
-    <!-- MODE 1 : LA RECETTE (GÉNÉRATEUR SOUS CONTRAINTES)        -->
+    <!-- ONGLET 1 : LA RECETTE (GÉNÉRATEUR SOUS CONTRAINTES)      -->
     <!-- ======================================================== -->
     <section id="view-recipe" class="space-y-6 fade-in">
-
-      <!-- Sélecteur de Techniques (Règles) -->
-      <div class="bg-white border border-[#E5DACB] rounded-2xl p-5 shadow-sm">
+      <!-- Sélecteur de Techniques -->
+      <div class="bg-white border border-[#E5DDD0] rounded-2xl p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
             <h2 class="font-serif font-bold text-lg text-slateDark">1. Choisis tes techniques</h2>
-            <p class="text-xs text-slateSoft">Active une ou plusieurs règles à combiner dans le prochain défi.</p>
+            <p class="text-xs text-slateSoft">Combine une ou plusieurs règles grammaticales (niveaux A1–A2 et B1).</p>
           </div>
-          <div class="flex items-center gap-2">
-            <button id="select-all-rules" class="text-xs font-medium text-sage hover:underline px-2 py-1">Tout activer</button>
-            <button id="clear-rules" class="text-xs font-medium text-slateSoft hover:underline px-2 py-1">Réinitialiser</button>
+          <div class="flex items-center gap-3">
+            <button id="select-all-rules" class="text-xs font-semibold text-sage hover:underline">Tout activer</button>
+            <button id="clear-rules" class="text-xs font-medium text-slateSoft hover:underline">Réinitialiser</button>
           </div>
         </div>
 
-        <div id="rules-container" class="flex flex-wrap gap-2.5">
-          <!-- Injecté par JS -->
-        </div>
+        <div id="rules-container" class="flex flex-wrap gap-2.5"></div>
 
-        <div class="mt-4 pt-4 border-t border-[#F2EBE0] flex flex-wrap items-center justify-between gap-3">
-          <p id="matching-count" class="text-xs text-slateSoft">
-            Chargement des recettes...
-          </p>
+        <div class="mt-4 pt-4 border-t border-linen flex flex-wrap items-center justify-between gap-3">
+          <p id="matching-count" class="text-xs text-slateSoft">Chargement des recettes...</p>
           <button id="generate-btn" class="bg-terracotta hover:bg-terracottaHover text-cream font-semibold text-sm px-5 py-2.5 rounded-xl shadow-sm transition active:scale-95 flex items-center gap-2">
             <span>🎲</span> Générer un défi
           </button>
         </div>
       </div>
 
-      <!-- Zone de Défi Actif -->
-      <div id="challenge-card" class="bg-white border border-[#E5DACB] rounded-2xl shadow-sm overflow-hidden">
-        <!-- En-tête de la carte -->
-        <div class="bg-linen/70 border-b border-[#E5DACB] px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <!-- Carte du Défi Actif -->
+      <div id="challenge-card" class="bg-white border border-[#E5DDD0] rounded-2xl shadow-sm overflow-hidden">
+        <div class="bg-linen/80 border-b border-[#E5DDD0] px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="challenge-level-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slateDark text-cream">A1-A2</span>
-            <div id="challenge-active-rules" class="flex flex-wrap gap-1.5">
-              <!-- Badges des règles actives -->
-            </div>
+            <span id="challenge-level-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slateDark text-cream">A1–A2</span>
+            <div id="challenge-active-rules" class="flex flex-wrap gap-1.5"></div>
           </div>
-          <button id="toggle-reflex-btn" class="text-xs font-semibold text-terracotta hover:text-terracottaHover flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E5DACB] transition">
+          <button id="toggle-reflex-btn" class="text-xs font-semibold text-terracotta hover:text-terracottaHover flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-[#E5DDD0] transition">
             <span>🧠</span> <span id="toggle-reflex-label">Voir le réflexe FR vs DE</span>
           </button>
         </div>
 
         <div class="p-5 sm:p-6 space-y-5">
-          <!-- Phrase en français -->
           <div>
             <p class="text-xs font-semibold uppercase tracking-wider text-slateSoft mb-1.5">À traduire en allemand</p>
-            <p id="challenge-fr" class="font-serif text-xl sm:text-2xl font-bold text-slateDark leading-snug">
-              Clique sur « Générer un défi » pour commencer.
-            </p>
+            <p id="challenge-fr" class="font-serif text-xl sm:text-2xl font-bold text-slateDark leading-snug"></p>
           </div>
 
-          <!-- Encart Réflexe FR vs DE (dépliable) -->
-          <div id="reflex-box" class="hidden bg-mustardLight border border-[#EBD6A7] rounded-xl p-4 text-sm fade-in">
+          <!-- Encart Réflexe FR vs DE -->
+          <div id="reflex-box" class="hidden bg-mustardLight border border-[#FDE68A] rounded-xl p-4 text-sm fade-in">
             <div class="flex items-start gap-3">
               <span class="text-lg">⚖️</span>
-              <div class="space-y-1.5">
-                <p class="font-bold text-[#7A5610]">Réflexe FR vs DE — Le piège à éviter</p>
-                <p id="challenge-reflex" class="text-[#5C410C] leading-relaxed"></p>
+              <div class="space-y-1">
+                <p class="font-bold text-mustard">Réflexe FR vs DE — Le piège à éviter</p>
+                <p id="challenge-reflex" class="text-[#78350F] leading-relaxed"></p>
               </div>
             </div>
           </div>
 
-          <!-- Indices (Ingrédients bruts) -->
+          <!-- Indices d'ingrédients -->
           <div class="flex flex-wrap items-center gap-2">
-            <button id="toggle-hint-btn" class="text-xs font-medium text-sage bg-sageLight hover:bg-[#dce8e1] border border-[#c7dbcf] px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
+            <button id="toggle-hint-btn" class="text-xs font-semibold text-sage bg-sageLight hover:bg-[#bbf7d0] border border-[#86EFAC] px-3 py-1.5 rounded-lg transition flex items-center gap-1.5">
               <span>🥕</span> Ingrédients (sans conjugaison ni déclinaison)
             </button>
-            <div id="hint-box" class="hidden flex flex-wrap gap-1.5 items-center fade-in">
-              <!-- Badges d'ingrédients injectés par JS -->
-            </div>
+            <div id="hint-box" class="hidden flex flex-wrap gap-1.5 items-center fade-in"></div>
           </div>
 
-          <!-- Champ de saisie + Clavier caractères allemands -->
+          <!-- Champ de saisie & Umlauts -->
           <div class="space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <label for="user-input" class="text-xs font-semibold uppercase tracking-wider text-slateSoft">Ta traduction</label>
               <div class="flex items-center gap-1.5">
                 <span class="text-[11px] text-slateSoft mr-1">Insérer :</span>
-                <button type="button" data-char="ä" class="umlaut-btn w-8 h-7 bg-linen hover:bg-[#e5dacb] border border-[#d7cab8] rounded-md text-sm font-semibold text-slateDark transition">ä</button>
-                <button type="button" data-char="ö" class="umlaut-btn w-8 h-7 bg-linen hover:bg-[#e5dacb] border border-[#d7cab8] rounded-md text-sm font-semibold text-slateDark transition">ö</button>
-                <button type="button" data-char="ü" class="umlaut-btn w-8 h-7 bg-linen hover:bg-[#e5dacb] border border-[#d7cab8] rounded-md text-sm font-semibold text-slateDark transition">ü</button>
-                <button type="button" data-char="ß" class="umlaut-btn w-8 h-7 bg-linen hover:bg-[#e5dacb] border border-[#d7cab8] rounded-md text-sm font-semibold text-slateDark transition">ß</button>
+                <button type="button" data-char="ä" class="umlaut-btn w-8 h-7 bg-linen hover:bg-[#e5dacb] border border-[#d6c9b8] rounded-md text-sm font-semibold text-slateDark transition">ä</button>
+                <button type="button" data-char="ö" class="umlaut-btn w-8 h-7 bg-linen hover:bg-[#e5dacb] border border-[#d6c9b8] rounded-md text-sm font-semibold text-slateDark transition">ö</button>
+                <button type="button" data-char="ü" class="umlaut-btn w-8 h-7 bg-linen hover:bg-[#e5dacb] border border-[#d6c9b8] rounded-md text-sm font-semibold text-slateDark transition">ü</button>
+                <button type="button" data-char="ß" class="umlaut-btn w-8 h-7 bg-linen hover:bg-[#e5dacb] border border-[#d6c9b8] rounded-md text-sm font-semibold text-slateDark transition">ß</button>
               </div>
             </div>
 
@@ -228,25 +226,24 @@
               autocomplete="off"
               spellcheck="false"
               placeholder="Écris ta phrase en allemand ici..."
-              class="w-full px-4 py-3.5 text-base sm:text-lg bg-cream border-2 border-[#E0D5C5] focus:border-terracotta focus:bg-white rounded-xl outline-none transition text-slateDark placeholder:text-[#A39A8E]"
+              class="w-full px-4 py-3.5 text-base sm:text-lg bg-cream border-2 border-[#E2D9CB] focus:border-terracotta focus:bg-white rounded-xl outline-none transition text-slateDark"
             />
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
               <div class="flex items-center gap-2">
-                <button id="check-btn" class="bg-slateDark hover:bg-[#1a1c20] text-cream font-semibold text-sm px-5 py-2.5 rounded-xl shadow-sm transition active:scale-95">
+                <button id="check-btn" class="bg-slateDark hover:bg-[#0F172A] text-cream font-semibold text-sm px-5 py-2.5 rounded-xl shadow-sm transition active:scale-95">
                   Vérifier / Voir la solution
                 </button>
                 <button id="next-btn" class="hidden bg-terracotta hover:bg-terracottaHover text-cream font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm transition active:scale-95">
                   Défi suivant →
                 </button>
               </div>
-              <span class="text-xs text-slateSoft hidden sm:inline">Astuce : appuie sur <kbd class="px-1.5 py-0.5 bg-linen border border-[#d7cab8] rounded text-[11px] font-mono">Entrée</kbd> pour vérifier</span>
+              <span class="text-xs text-slateSoft hidden sm:inline">Appuie sur <kbd class="px-1.5 py-0.5 bg-linen border border-[#d6c9b8] rounded text-[11px] font-mono">Entrée</kbd> pour vérifier</span>
             </div>
           </div>
 
-          <!-- Zone de Feedback & Décomposition grammaticale -->
-          <div id="feedback-area" class="hidden pt-5 border-t border-[#E5DACB] space-y-5 fade-in">
-            <!-- Résultat global + comparaison -->
+          <!-- Feedback & Analyse grammaticale colorée -->
+          <div id="feedback-area" class="hidden pt-5 border-t border-[#E5DDD0] space-y-5 fade-in">
             <div id="feedback-banner" class="p-4 rounded-xl border flex items-start gap-3">
               <span id="feedback-emoji" class="text-2xl">🎯</span>
               <div class="flex-1 space-y-2">
@@ -255,21 +252,16 @@
               </div>
             </div>
 
-            <!-- Solution de référence -->
-            <div class="bg-cream border border-[#E5DACB] rounded-xl p-4 space-y-3">
+            <div class="bg-cream border border-[#E5DDD0] rounded-xl p-4 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <p class="text-xs font-semibold uppercase tracking-wider text-slateSoft">Solution de référence</p>
-                <button id="copy-solution-btn" class="text-xs text-sage hover:underline font-medium">Copier</button>
+                <button id="copy-solution-btn" class="text-xs text-sage hover:underline font-semibold">Copier</button>
               </div>
               <p id="solution-text" class="font-serif text-lg sm:text-xl font-bold text-slateDark"></p>
 
-              <!-- Décomposition mot par mot avec codes couleur -->
-              <div class="pt-3 border-t border-[#E5DACB] space-y-2.5">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slateSoft">Anatomie de la phrase (code couleur)</p>
-                <div id="breakdown-tokens" class="flex flex-wrap gap-2">
-                  <!-- Jetons colorés injectés par JS -->
-                </div>
-                <!-- Légende -->
+              <div class="pt-3 border-t border-[#E5DDD0] space-y-2.5">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slateSoft">Anatomie de la phrase</p>
+                <div id="breakdown-tokens" class="flex flex-wrap gap-2"></div>
                 <div class="flex flex-wrap gap-x-4 gap-y-1.5 pt-2 text-[11px] font-medium text-slateSoft">
                   <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-steel"></span> Sujet</span>
                   <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span> Verbe conjugué</span>
@@ -278,25 +270,22 @@
                   <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-mustard"></span> Dativ (COI / Lieu)</span>
                 </div>
               </div>
-
-              <!-- Note pédagogique -->
-              <p id="solution-note" class="text-xs sm:text-sm text-slateSoft italic pt-2 border-t border-[#EFE7DB]"></p>
+              <p id="solution-note" class="text-xs sm:text-sm text-slateSoft italic pt-2 border-t border-linen"></p>
             </div>
           </div>
-
         </div>
       </div>
     </section>
 
     <!-- ======================================================== -->
-    <!-- MODE 2 : LE SERVICE (IMPROVISATION THÉMATIQUE)           -->
+    <!-- ONGLET 2 : LE SERVICE (IMPROVISATION THÉMATIQUE)         -->
     <!-- ======================================================== -->
     <section id="view-service" class="hidden space-y-6 fade-in">
-      <div class="bg-white border border-[#E5DACB] rounded-2xl shadow-sm overflow-hidden">
-        <div class="bg-linen/70 border-b border-[#E5DACB] px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
+      <div class="bg-white border border-[#E5DDD0] rounded-2xl shadow-sm overflow-hidden">
+        <div class="bg-linen/80 border-b border-[#E5DDD0] px-5 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="font-serif font-bold text-lg text-slateDark">Improvisation thématique — Le Service</h2>
-            <p class="text-xs text-slateSoft">Rédige 2 à 3 phrases libres en respectant les contraintes imposées.</p>
+            <p class="text-xs text-slateSoft">Compose 2 à 3 phrases libres en respectant les contraintes grammaticales.</p>
           </div>
           <button id="draw-improv-btn" class="bg-terracotta hover:bg-terracottaHover text-cream font-semibold text-sm px-4 py-2 rounded-xl shadow-sm transition active:scale-95 flex items-center gap-2">
             <span>🎲</span> Tirer une situation
@@ -304,61 +293,52 @@
         </div>
 
         <div class="p-5 sm:p-6 space-y-6">
-          <!-- Situation tirée -->
-          <div class="bg-cream border border-[#E5DACB] rounded-2xl p-5 flex items-start gap-4">
-            <div id="improv-emoji" class="w-12 h-12 rounded-xl bg-white border border-[#E5DACB] flex items-center justify-center text-2xl shrink-0">
-              ☕
-            </div>
+          <div class="bg-cream border border-[#E5DDD0] rounded-2xl p-5 flex items-start gap-4">
+            <div id="improv-emoji" class="w-12 h-12 rounded-xl bg-white border border-[#E5DDD0] flex items-center justify-center text-2xl shrink-0">☕</div>
             <div class="space-y-1">
-              <span id="improv-level" class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-sageLight text-sage">A1-A2</span>
+              <span id="improv-level" class="inline-block px-2 py-0.5 rounded-full text-[11px] font-bold bg-sageLight text-sage">A1–A2</span>
               <h3 id="improv-title" class="font-serif text-xl font-bold text-slateDark"></h3>
               <p id="improv-context" class="text-sm text-slateSoft leading-relaxed"></p>
             </div>
           </div>
 
-          <!-- Contraintes à cocher (Auto-évaluation) -->
           <div class="space-y-2.5">
-            <p class="text-xs font-semibold uppercase tracking-wider text-slateSoft">Cahier des charges (coche ce que tu as réussi à placer)</p>
-            <div id="improv-checklist" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-              <!-- Checklist injectée par JS -->
-            </div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-slateSoft">Checklist des contraintes</p>
+            <div id="improv-checklist" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
           </div>
 
-          <!-- Bloc-notes libre -->
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <label for="improv-textarea" class="text-xs font-semibold uppercase tracking-wider text-slateSoft">Ton brouillon (2–3 phrases)</label>
+              <label for="improv-textarea" class="text-xs font-semibold uppercase tracking-wider text-slateSoft">Ton brouillon</label>
               <div class="flex items-center gap-1.5">
-                <button type="button" data-char="ä" class="umlaut-improv-btn w-7 h-7 bg-linen hover:bg-[#e5dacb] border border-[#d7cab8] rounded-md text-xs font-semibold text-slateDark">ä</button>
-                <button type="button" data-char="ö" class="umlaut-improv-btn w-7 h-7 bg-linen hover:bg-[#e5dacb] border border-[#d7cab8] rounded-md text-xs font-semibold text-slateDark">ö</button>
-                <button type="button" data-char="ü" class="umlaut-improv-btn w-7 h-7 bg-linen hover:bg-[#e5dacb] border border-[#d7cab8] rounded-md text-xs font-semibold text-slateDark">ü</button>
-                <button type="button" data-char="ß" class="umlaut-improv-btn w-7 h-7 bg-linen hover:bg-[#e5dacb] border border-[#d7cab8] rounded-md text-xs font-semibold text-slateDark">ß</button>
+                <button type="button" data-char="ä" class="umlaut-improv-btn w-7 h-7 bg-linen hover:bg-[#e5dacb] border border-[#d6c9b8] rounded-md text-xs font-semibold text-slateDark">ä</button>
+                <button type="button" data-char="ö" class="umlaut-improv-btn w-7 h-7 bg-linen hover:bg-[#e5dacb] border border-[#d6c9b8] rounded-md text-xs font-semibold text-slateDark">ö</button>
+                <button type="button" data-char="ü" class="umlaut-improv-btn w-7 h-7 bg-linen hover:bg-[#e5dacb] border border-[#d6c9b8] rounded-md text-xs font-semibold text-slateDark">ü</button>
+                <button type="button" data-char="ß" class="umlaut-improv-btn w-7 h-7 bg-linen hover:bg-[#e5dacb] border border-[#d6c9b8] rounded-md text-xs font-semibold text-slateDark">ß</button>
               </div>
             </div>
             <textarea
               id="improv-textarea"
               rows="4"
-              placeholder="Compose tes phrases ici en t'aidant du Garde-manger si besoin..."
-              class="w-full p-4 text-sm sm:text-base bg-cream border-2 border-[#E0D5C5] focus:border-terracotta focus:bg-white rounded-xl outline-none transition resize-y"
+              placeholder="Rédige tes phrases ici en t'aidant du Garde-manger..."
+              class="w-full p-4 text-sm sm:text-base bg-cream border-2 border-[#E2D9CB] focus:border-terracotta focus:bg-white rounded-xl outline-none transition resize-y"
             ></textarea>
           </div>
 
-          <!-- Bouton Modèle -->
           <div class="flex flex-wrap items-center gap-3">
-            <button id="toggle-improv-model-btn" class="bg-slateDark hover:bg-[#1a1c20] text-cream font-semibold text-sm px-5 py-2.5 rounded-xl shadow-sm transition active:scale-95">
-              Voir un exemple modèle commenté
+            <button id="toggle-improv-model-btn" class="bg-slateDark hover:bg-[#0F172A] text-cream font-semibold text-sm px-5 py-2.5 rounded-xl shadow-sm transition active:scale-95">
+              Voir le modèle commenté
             </button>
-            <button id="validate-improv-btn" class="bg-sage hover:bg-[#3d5a4e] text-cream font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm transition active:scale-95">
-              Valider ma session d'impro (+1)
+            <button id="validate-improv-btn" class="bg-sage hover:bg-[#166534] text-cream font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm transition active:scale-95">
+              Valider ma session (+1)
             </button>
           </div>
 
-          <!-- Exemple modèle commenté -->
-          <div id="improv-model-box" class="hidden bg-sageLight/60 border border-[#C7DBCF] rounded-xl p-5 space-y-3 fade-in">
-            <p class="text-xs font-bold uppercase tracking-wider text-sage">Exemple de réponse du chef</p>
+          <div id="improv-model-box" class="hidden bg-sageLight/60 border border-[#86EFAC] rounded-xl p-5 space-y-3 fade-in">
+            <p class="text-xs font-bold uppercase tracking-wider text-sage">Exemple du chef</p>
             <p id="improv-model-de" class="font-serif text-lg font-bold text-slateDark leading-relaxed"></p>
             <p id="improv-model-fr" class="text-sm text-slateSoft italic"></p>
-            <div class="pt-3 border-t border-[#C7DBCF]">
+            <div class="pt-3 border-t border-[#86EFAC]">
               <p class="text-xs font-bold text-sage mb-1">Commentaire technique :</p>
               <p id="improv-model-comment" class="text-sm text-slateDark leading-relaxed"></p>
             </div>
@@ -367,339 +347,152 @@
       </div>
     </section>
 
+    <!-- ======================================================== -->
+    <!-- ONGLET 3 : LES LEÇONS (32 LEÇONS A1-A2 À C1)             -->
+    <!-- ======================================================== -->
+    <section id="view-lessons" class="hidden space-y-6 fade-in">
+      <div class="bg-white border border-[#E5DDD0] rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-serif font-bold text-xl text-slateDark">Les Leçons — 32 techniques de A1–A2 à C1</h2>
+            <p class="text-xs text-slateSoft">Filtre par niveau (en haut) ou par thématique pour réviser la mécanique allemande face au français.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-semibold bg-cream border border-[#E5DDD0] px-3 py-1.5 rounded-xl">
+            <span>🏅</span>
+            <span id="lessons-progress-text">0 / 32 maîtrisées</span>
+          </div>
+        </div>
+
+        <!-- Filtres thématiques -->
+        <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-linen" id="lesson-themes-container"></div>
+      </div>
+
+      <!-- Grille des 32 cartes -->
+      <div id="lessons-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
   </main>
 
-  <!-- Footer minimal -->
-  <footer class="border-t border-[#E5DACB] py-4 text-center text-xs text-slateSoft">
-    KüchenGrammatik — Prototype pédagogique · Vocabulaire minimal, focus sur la mécanique syntaxique.
+  <!-- Pied de page -->
+  <footer class="border-t border-[#E5DDD0] py-4 text-center text-xs text-slateSoft bg-cream/60">
+    KüchenGrammatik — Atelier de grammaire allemande contrastive FR/DE · Sauvegarde locale automatique.
   </footer>
 
-  <!-- ======================================================== -->
-  <!-- TIROIR LATÉRAL : LE GARDE-MANGER (VOCABULAIRE MINIMAL)   -->
-  <!-- ======================================================== -->
-  <div id="pantry-backdrop" class="fixed inset-0 bg-slateDark/40 backdrop-blur-[2px] z-40 hidden transition-opacity"></div>
-  <aside id="pantry-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream border-l border-[#E5DACB] shadow-2xl z-50 transform translate-x-full drawer-transition flex flex-col">
-    <div class="px-5 py-4 bg-linen border-b border-[#E5DACB] flex items-center justify-between">
-      <div>
-        <h2 class="font-serif font-bold text-xl text-slateDark flex items-center gap-2">
-          <span>🧺</span> Le Garde-manger
-        </h2>
-        <p class="text-xs text-slateSoft">Les ~30 ingrédients de base utilisés dans tous les défis</p>
+  <!-- Modale de lecture détaillée d'une leçon -->
+  <div id="lesson-modal-backdrop" class="fixed inset-0 bg-slateDark/60 backdrop-blur-[2px] z-50 hidden items-center justify-center p-4">
+    <div class="bg-cream border border-[#E5DDD0] rounded-2xl shadow-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto fade-in">
+      <div class="sticky top-0 bg-linen border-b border-[#E5DDD0] px-6 py-4 flex items-start justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="modal-level" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slateDark text-cream">A1–A2</span>
+            <span id="modal-theme" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white border border-[#E5DDD0] text-slateDark">Thème</span>
+          </div>
+          <h3 id="modal-title" class="font-serif text-xl sm:text-2xl font-bold text-slateDark leading-snug"></h3>
+        </div>
+        <button id="close-lesson-modal" class="w-9 h-9 rounded-xl bg-white border border-[#E5DDD0] hover:bg-cream text-slateDark font-bold shrink-0">✕</button>
       </div>
-      <button id="close-pantry-btn" class="w-9 h-9 rounded-xl bg-white border border-[#E5DACB] hover:bg-cream text-slateDark flex items-center justify-center font-bold transition">
-        ✕
-      </button>
-    </div>
 
-    <div class="p-4 border-b border-[#E5DACB] bg-white">
-      <input id="pantry-search" type="text" placeholder="Filtrer un mot (FR ou DE)..." class="w-full px-3.5 py-2 text-sm bg-cream border border-[#E0D5C5] focus:border-sage rounded-xl outline-none" />
-    </div>
+      <div class="p-6 space-y-5">
+        <div class="bg-mustardLight border border-[#FDE68A] rounded-xl p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-mustard mb-1">⚖️ Réflexe FR vs DE</p>
+          <p id="modal-reflex" class="text-sm text-[#78350F] leading-relaxed"></p>
+        </div>
 
-    <div id="pantry-content" class="flex-1 overflow-y-auto p-5 space-y-5">
-      <!-- Injecté par JS -->
+        <div class="bg-white border border-[#E5DDD0] rounded-xl p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-terracotta mb-1">🧑‍🍳 Règle technique</p>
+          <p id="modal-rule" class="text-sm text-slateDark leading-relaxed"></p>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="text-xs font-bold uppercase tracking-wider text-sage">2 exemples annotés</p>
+          <div id="modal-examples" class="space-y-2.5"></div>
+        </div>
+
+        <div class="bg-[#FFEDD5] border border-[#FDBA74] rounded-xl p-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-terracotta mb-1">⚠️ Piège fréquent</p>
+          <p id="modal-trap" class="text-sm text-[#7C2D12] leading-relaxed"></p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#E5DDD0]">
+          <button id="modal-master-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold border border-sage text-sage hover:bg-sageLight transition">
+            Marquer comme maîtrisée
+          </button>
+          <button id="modal-practice-btn" class="hidden bg-terracotta hover:bg-terracottaHover text-cream font-semibold text-sm px-5 py-2.5 rounded-xl shadow-sm transition">
+            Tester en Recette →
+          </button>
+        </div>
+      </div>
     </div>
+  </div>
+
+  <!-- Tiroir latéral : Garde-manger -->
+  <div id="pantry-backdrop" class="fixed inset-0 bg-slateDark/40 backdrop-blur-[2px] z-40 hidden"></div>
+  <aside id="pantry-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-cream border-l border-[#E5DDD0] shadow-2xl z-50 transform translate-x-full drawer-transition flex flex-col">
+    <div class="px-5 py-4 bg-linen border-b border-[#E5DDD0] flex items-center justify-between">
+      <div>
+        <h2 class="font-serif font-bold text-xl text-slateDark flex items-center gap-2"><span>🧺</span> Le Garde-manger</h2>
+        <p class="text-xs text-slateSoft">Vocabulaire minimal avec genres, pluriels et cas</p>
+      </div>
+      <button id="close-pantry-btn" class="w-9 h-9 rounded-xl bg-white border border-[#E5DDD0] hover:bg-cream text-slateDark font-bold">✕</button>
+    </div>
+    <div class="p-4 border-b border-[#E5DDD0] bg-white">
+      <input id="pantry-search" type="text" placeholder="Filtrer un mot (FR ou DE)..." class="w-full px-3.5 py-2 text-sm bg-cream border border-[#E2D9CB] focus:border-sage rounded-xl outline-none" />
+    </div>
+    <div id="pantry-content" class="flex-1 overflow-y-auto p-5 space-y-5"></div>
   </aside>
 
   <script>
     // =========================================================================
-    // 1. DONNÉES : RÈGLES, BANQUE DE DÉFIS, IMPROS & GARDE-MANGER
+    // 1. DONNÉES : TECHNIQUES, DÉFIS, IMPROS, GARDE-MANGER & 32 LEÇONS
     // =========================================================================
 
     const RULES = [
-      { id: 'v2', label: 'Position 2 (V2 / Inversion)', short: 'V2 / Inversion', color: 'terracotta' },
-      { id: 'akk', label: 'Akkusativ (COD)', short: 'Akkusativ', color: 'sage' },
-      { id: 'dat', label: 'Dativ (COI / Lieu)', short: 'Dativ', color: 'mustard' },
-      { id: 'sep', label: 'Particule séparable', short: 'Séparable', color: 'plum' },
-      { id: 'weil', label: 'Subordonnée « weil »', short: 'weil (verbe fin)', color: 'steel' },
-      { id: 'mod', label: 'Verbe de modalité', short: 'Modalité', color: 'slateDark' }
+      { id: 'v2', label: 'Position 2 (V2 / Inversion)', short: 'V2' },
+      { id: 'akk', label: 'Akkusativ (COD)', short: 'Akkusativ' },
+      { id: 'dat', label: 'Dativ (COI / Lieu)', short: 'Dativ' },
+      { id: 'sep', label: 'Particule séparable', short: 'Séparable' },
+      { id: 'weil', label: 'Subordonnée « weil »', short: 'weil' },
+      { id: 'mod', label: 'Verbe de modalité', short: 'Modalité' }
     ];
 
-    // Codes de rôle grammatical pour le découpage coloré :
-    // S = Sujet (steel), V = Verbe conjugué (terracotta), P = Particule/Infinitif (plum),
-    // A = Akkusativ (sage), D = Dativ (mustard), N = Neutre/Autre
     const CHALLENGES = [
-      {
-        id: 1,
-        level: 'A1-A2',
-        rules: ['v2', 'akk'],
-        fr: "Aujourd'hui, j'achète un café.",
-        de: "Heute kaufe ich einen Kaffee.",
-        hint: ['heute', 'kaufen', 'ich', 'ein', 'Kaffee (m.)'],
-        reflex: "En français, après « Aujourd'hui », tu gardes l'ordre Sujet-Verbe (« j'achète »). En allemand, le verbe conjugué DOIT rester en 2e position (V2) : comme « Heute » occupe la place 1, le sujet « ich » passe après le verbe. De plus, « Kaffee » est masculin COD → Akkusativ : « einen ».",
-        tokens: [
-          { t: 'Heute', r: 'N' },
-          { t: 'kaufe', r: 'V' },
-          { t: 'ich', r: 'S' },
-          { t: 'einen Kaffee.', r: 'A' }
-        ],
-        note: "Règle d'or V2 : 1 élément de temps/lieu en tête = inversion immédiate verbe/sujet."
-      },
-      {
-        id: 2,
-        level: 'A1-A2',
-        rules: ['sep', 'akk'],
-        fr: "J'appelle mon ami.",
-        de: "Ich rufe meinen Freund an.",
-        hint: ['ich', 'anrufen', 'mein', 'Freund (m.)'],
-        reflex: "En français, le verbe « appeler » reste en un seul bloc. En allemand, la particule « an- » se détache au présent et est rejetée tout à la fin de la phrase, comme une parenthèse qui se referme.",
-        tokens: [
-          { t: 'Ich', r: 'S' },
-          { t: 'rufe', r: 'V' },
-          { t: 'meinen Freund', r: 'A' },
-          { t: 'an.', r: 'P' }
-        ],
-        note: "« anrufen » demande toujours un Akkusativ (appeler quelqu'un) → meinen Freund."
-      },
-      {
-        id: 3,
-        level: 'A1-A2',
-        rules: ['v2', 'sep'],
-        fr: "Demain, je me lève tôt.",
-        de: "Morgen stehe ich früh auf.",
-        hint: ['morgen', 'aufstehen', 'ich', 'früh'],
-        reflex: "Double réflexe à casser : d'abord, « Morgen » force l'inversion (stehe ich), ensuite « auf- » saute tout à la fin.",
-        tokens: [
-          { t: 'Morgen', r: 'N' },
-          { t: 'stehe', r: 'V' },
-          { t: 'ich', r: 'S' },
-          { t: 'früh', r: 'N' },
-          { t: 'auf.', r: 'P' }
-        ],
-        note: "La phrase allemande fonctionne en « tenaille » : verbe conjugué en position 2, particule tout à la fin."
-      },
-      {
-        id: 4,
-        level: 'A1-A2',
-        rules: ['dat', 'akk'],
-        fr: "Je donne le livre à mon ami.",
-        de: "Ich gebe meinem Freund das Buch.",
-        hint: ['ich', 'geben', 'mein', 'Freund (m.)', 'das Buch (n.)'],
-        reflex: "En français, on utilise la préposition « à » pour le COI. En allemand, pas besoin de « à » : c'est la terminaison « -em » (Dativ) qui porte le sens. Et le Dativ se place normalement avant l'Akkusativ.",
-        tokens: [
-          { t: 'Ich', r: 'S' },
-          { t: 'gebe', r: 'V' },
-          { t: 'meinem Freund', r: 'D' },
-          { t: 'das Buch.', r: 'A' }
-        ],
-        note: "Ordre naturel des compléments nominaux : Dativ (à qui ?) puis Akkusativ (quoi ?)."
-      },
-      {
-        id: 5,
-        level: 'A1-A2',
-        rules: ['mod', 'akk'],
-        fr: "Je peux boire le café maintenant.",
-        de: "Ich kann den Kaffee jetzt trinken.",
-        hint: ['ich', 'können', 'der Kaffee (m.)', 'jetzt', 'trinken'],
-        reflex: "En français, « peux boire » reste collé. En allemand, le verbe de modalité « kann » prend la place 2 et renvoie l'infinitif « trinken » tout à la fin de la phrase.",
-        tokens: [
-          { t: 'Ich', r: 'S' },
-          { t: 'kann', r: 'V' },
-          { t: 'den Kaffee', r: 'A' },
-          { t: 'jetzt', r: 'N' },
-          { t: 'trinken.', r: 'P' }
-        ],
-        note: "Même mécanique que les particules séparables : la tenaille verbale (kann ... trinken)."
-      },
-      {
-        id: 6,
-        level: 'A1-A2',
-        rules: ['weil', 'akk'],
-        fr: "Je reste à la maison parce que j'ai du travail.",
-        de: "Ich bleibe zu Hause, weil ich Arbeit habe.",
-        hint: ['ich', 'bleiben', 'zu Hause', 'weil', 'Arbeit (f.)', 'haben'],
-        reflex: "En français, la structure après « parce que » ne change pas. En allemand, « weil » fait basculer le verbe conjugué « habe » à la toute fin de la proposition subordonnée. Et n'oublie pas la virgule avant « weil » !",
-        tokens: [
-          { t: 'Ich', r: 'S' },
-          { t: 'bleibe', r: 'V' },
-          { t: 'zu Hause,', r: 'D' },
-          { t: 'weil', r: 'N' },
-          { t: 'ich', r: 'S' },
-          { t: 'Arbeit', r: 'A' },
-          { t: 'habe.', r: 'V' }
-        ],
-        note: "Avec « weil », le verbe conjugué quitte sa place 2 pour fermer la phrase."
-      },
-      {
-        id: 7,
-        level: 'A1-A2',
-        rules: ['dat'],
-        fr: "Le livre est sur la table.",
-        de: "Das Buch liegt auf dem Tisch.",
-        hint: ['das Buch (n.)', 'liegen', 'auf', 'der Tisch (m.)'],
-        reflex: "Il n'y a pas de mouvement (situation statique = « Wo ? » / Où ?). Après la préposition mixte « auf », le Dativ est obligatoire : « der Tisch » devient « dem Tisch ».",
-        tokens: [
-          { t: 'Das Buch', r: 'S' },
-          { t: 'liegt', r: 'V' },
-          { t: 'auf dem Tisch.', r: 'D' }
-        ],
-        note: "Astuce : en allemand, on précise souvent si l'objet est couché (liegen) ou debout (stehen)."
-      },
-      {
-        id: 8,
-        level: 'B1',
-        rules: ['weil', 'mod'],
-        fr: "Je ne viens pas parce que je dois travailler aujourd'hui.",
-        de: "Ich komme nicht, weil ich heute arbeiten muss.",
-        hint: ['ich', 'kommen', 'nicht', 'weil', 'heute', 'arbeiten', 'müssen'],
-        reflex: "Double piège classique ! En français : « je dois travailler ». En allemand, dans une subordonnée avec « weil », c'est le verbe CONJUGUÉ (« muss ») qui va tout à la fin, APRÈS l'infinitif « arbeiten ».",
-        tokens: [
-          { t: 'Ich', r: 'S' },
-          { t: 'komme', r: 'V' },
-          { t: 'nicht,', r: 'N' },
-          { t: 'weil', r: 'N' },
-          { t: 'ich', r: 'S' },
-          { t: 'heute', r: 'N' },
-          { t: 'arbeiten', r: 'P' },
-          { t: 'muss.', r: 'V' }
-        ],
-        note: "L'ordre final dans la subordonnée : [infinitif] + [verbe de modalité conjugué]."
-      },
-      {
-        id: 9,
-        level: 'B1',
-        rules: ['v2', 'sep', 'akk'],
-        fr: "Aujourd'hui, nous faisons les courses au supermarché.",
-        de: "Heute kaufen wir im Supermarkt ein.",
-        hint: ['heute', 'einkaufen', 'wir', 'in + dem Supermarkt (m.)'],
-        reflex: "« Heute » place le verbe « kaufen » en 2e position (inversion avec « wir »), et la particule « ein » referme toute la phrase tout à la fin.",
-        tokens: [
-          { t: 'Heute', r: 'N' },
-          { t: 'kaufen', r: 'V' },
-          { t: 'wir', r: 'S' },
-          { t: 'im Supermarkt', r: 'D' },
-          { t: 'ein.', r: 'P' }
-        ],
-        note: "« im » est la contraction naturelle de « in dem » (Dativ de lieu)."
-      },
-      {
-        id: 10,
-        level: 'B1',
-        rules: ['weil', 'sep'],
-        fr: "Je suis fatigué parce que je me lève tôt.",
-        de: "Ich bin müde, weil ich früh aufstehe.",
-        hint: ['ich', 'sein', 'müde', 'weil', 'früh', 'aufstehen'],
-        reflex: "Très bonne nouvelle pour une fois ! Avec « weil », le verbe est rejeté à la fin… il rejoint donc sa particule « auf » et ils se recollent en un seul mot : « aufstehe » !",
-        tokens: [
-          { t: 'Ich', r: 'S' },
-          { t: 'bin', r: 'V' },
-          { t: 'müde,', r: 'N' },
-          { t: 'weil', r: 'N' },
-          { t: 'ich', r: 'S' },
-          { t: 'früh', r: 'N' },
-          { t: 'aufstehe.', r: 'V' }
-        ],
-        note: "Particule séparable + subordonnée = soudure automatique à la fin."
-      },
-      {
-        id: 11,
-        level: 'B1',
-        rules: ['v2', 'mod', 'dat'],
-        fr: "Demain, je veux aider mon ami.",
-        de: "Morgen will ich meinem Freund helfen.",
-        hint: ['morgen', 'wollen', 'ich', 'mein', 'Freund (m.)', 'helfen'],
-        reflex: "Trois techniques combinées : « Morgen » provoque l'inversion (will ich), « wollen » renvoie « helfen » à la fin, et « helfen » est un verbe qui impose toujours le Dativ (meinem Freund).",
-        tokens: [
-          { t: 'Morgen', r: 'N' },
-          { t: 'will', r: 'V' },
-          { t: 'ich', r: 'S' },
-          { t: 'meinem Freund', r: 'D' },
-          { t: 'helfen.', r: 'P' }
-        ],
-        note: "À mémoriser en cuisine : helfen = toujours Dativ (« aider à quelqu'un »)."
-      },
-      {
-        id: 12,
-        level: 'B1',
-        rules: ['weil', 'dat', 'akk'],
-        fr: "Je souris parce que tu me donnes un café.",
-        de: "Ich lächle, weil du mir einen Kaffee gibst.",
-        hint: ['ich', 'lächeln', 'weil', 'du', 'mir (Dativ)', 'ein Kaffee (m.)', 'geben'],
-        reflex: "Après « weil », « gibst » (verbe geben au présent, changement e→i) file tout à la fin. Et « mir » (Dativ) précède « einen Kaffee » (Akkusativ).",
-        tokens: [
-          { t: 'Ich', r: 'S' },
-          { t: 'lächle,', r: 'V' },
-          { t: 'weil', r: 'N' },
-          { t: 'du', r: 'S' },
-          { t: 'mir', r: 'D' },
-          { t: 'einen Kaffee', r: 'A' },
-          { t: 'gibst.', r: 'V' }
-        ],
-        note: "Un vrai plat gastronomique : subordonnée + double complément + verbe fort."
-      },
-      {
-        id: 13,
-        level: 'A1-A2',
-        rules: ['mod', 'sep'],
-        fr: "Je dois faire les courses aujourd'hui.",
-        de: "Ich muss heute einkaufen.",
-        hint: ['ich', 'müssen', 'heute', 'einkaufen'],
-        reflex: "Quand un verbe à particule séparable est à l'infinitif (à cause d'un verbe de modalité comme « muss »), il reste en un seul morceau à la fin : « einkaufen ».",
-        tokens: [
-          { t: 'Ich', r: 'S' },
-          { t: 'muss', r: 'V' },
-          { t: 'heute', r: 'N' },
-          { t: 'einkaufen.', r: 'P' }
-        ],
-        note: "Facile : dès qu'il y a un modal, la particule ne se détache plus."
-      },
-      {
-        id: 14,
-        level: 'A1-A2',
-        rules: ['v2', 'dat'],
-        fr: "Maintenant, je suis au bureau.",
-        de: "Jetzt bin ich im Büro.",
-        hint: ['jetzt', 'sein', 'ich', 'in + dem Büro (n.)'],
-        reflex: "« Jetzt » en tête → inversion « bin ich ». Et comme il n'y a pas de déplacement (« où suis-je ? »), on utilise le Dativ : « in dem Büro » → « im Büro ».",
-        tokens: [
-          { t: 'Jetzt', r: 'N' },
-          { t: 'bin', r: 'V' },
-          { t: 'ich', r: 'S' },
-          { t: 'im Büro.', r: 'D' }
-        ],
-        note: "Même mécanique avec tous les adverbes de temps (heute, morgen, jetzt, dann)."
-      }
+      { id: 1, level: 'A1-A2', rules: ['v2', 'akk'], fr: "Aujourd'hui, j'achète un café.", de: "Heute kaufe ich einen Kaffee.", hint: ['heute', 'kaufen', 'ich', 'ein', 'Kaffee (m.)'], reflex: "Après « Heute » (place 1), le verbe conjugué reste obligatoirement en place 2 : inversion « kaufe ich ». Masculin COD → « einen ».", tokens: [{ t: 'Heute', r: 'N' }, { t: 'kaufe', r: 'V' }, { t: 'ich', r: 'S' }, { t: 'einen Kaffee.', r: 'A' }], note: "Règle d'or V2 : un élément de temps en tête provoque l'inversion immédiate." },
+      { id: 2, level: 'A1-A2', rules: ['sep', 'akk'], fr: "J'appelle mon ami.", de: "Ich rufe meinen Freund an.", hint: ['ich', 'anrufen', 'mein', 'Freund (m.)'], reflex: "La particule « an- » se détache au présent et ferme la phrase. « anrufen » demande l'Akkusativ → « meinen Freund ».", tokens: [{ t: 'Ich', r: 'S' }, { t: 'rufe', r: 'V' }, { t: 'meinen Freund', r: 'A' }, { t: 'an.', r: 'P' }], note: "Tenaille verbale : rufe ... an." },
+      { id: 3, level: 'A1-A2', rules: ['v2', 'sep'], fr: "Demain, je me lève tôt.", de: "Morgen stehe ich früh auf.", hint: ['morgen', 'aufstehen', 'ich', 'früh'], reflex: "« Morgen » déclenche l'inversion (stehe ich), et « auf- » saute tout à la fin.", tokens: [{ t: 'Morgen', r: 'N' }, { t: 'stehe', r: 'V' }, { t: 'ich', r: 'S' }, { t: 'früh', r: 'N' }, { t: 'auf.', r: 'P' }], note: "Deux réflexes combinés : V2 + particule séparable." },
+      { id: 4, level: 'A1-A2', rules: ['dat', 'akk'], fr: "Je donne le livre à mon ami.", de: "Ich gebe meinem Freund das Buch.", hint: ['ich', 'geben', 'mein', 'Freund (m.)', 'das Buch (n.)'], reflex: "Pas de préposition « à » : le Dativ (« meinem Freund ») porte déjà le sens et précède l'Akkusativ (« das Buch »).", tokens: [{ t: 'Ich', r: 'S' }, { t: 'gebe', r: 'V' }, { t: 'meinem Freund', r: 'D' }, { t: 'das Buch.', r: 'A' }], note: "Ordre naturel des noms : Dativ (à qui ?) puis Akkusativ (quoi ?)." },
+      { id: 5, level: 'A1-A2', rules: ['mod', 'akk'], fr: "Je peux boire le café maintenant.", de: "Ich kann den Kaffee jetzt trinken.", hint: ['ich', 'können', 'der Kaffee (m.)', 'jetzt', 'trinken'], reflex: "Le modal « kann » reste en place 2 et renvoie l'infinitif « trinken » à la toute fin.", tokens: [{ t: 'Ich', r: 'S' }, { t: 'kann', r: 'V' }, { t: 'den Kaffee', r: 'A' }, { t: 'jetzt', r: 'N' }, { t: 'trinken.', r: 'P' }], note: "La tenaille verbale des modaux : kann ... trinken." },
+      { id: 6, level: 'A1-A2', rules: ['weil', 'akk'], fr: "Je reste à la maison parce que j'ai du travail.", de: "Ich bleibe zu Hause, weil ich Arbeit habe.", hint: ['ich', 'bleiben', 'zu Hause', 'weil', 'Arbeit (f.)', 'haben'], reflex: "Avec « weil », virgule obligatoire et le verbe conjugué « habe » file à la fin.", tokens: [{ t: 'Ich', r: 'S' }, { t: 'bleibe', r: 'V' }, { t: 'zu Hause,', r: 'D' }, { t: 'weil', r: 'N' }, { t: 'ich', r: 'S' }, { t: 'Arbeit', r: 'A' }, { t: 'habe.', r: 'V' }], note: "En subordonnée, la place 2 disparaît." },
+      { id: 7, level: 'A1-A2', rules: ['dat'], fr: "Le livre est sur la table.", de: "Das Buch liegt auf dem Tisch.", hint: ['das Buch (n.)', 'liegen', 'auf', 'der Tisch (m.)'], reflex: "Situation immobile (Wo ?) après « auf » → Dativ obligatoire : « dem Tisch ».", tokens: [{ t: 'Das Buch', r: 'S' }, { t: 'liegt', r: 'V' }, { t: 'auf dem Tisch.', r: 'D' }], note: "Objets posés à plat : liegen." },
+      { id: 8, level: 'B1', rules: ['weil', 'mod'], fr: "Je ne viens pas parce que je dois travailler aujourd'hui.", de: "Ich komme nicht, weil ich heute arbeiten muss.", hint: ['ich', 'kommen', 'nicht', 'weil', 'heute', 'arbeiten', 'müssen'], reflex: "Dans « weil » + modal, c'est le verbe conjugué (« muss ») qui va tout à la fin, après « arbeiten ».", tokens: [{ t: 'Ich', r: 'S' }, { t: 'komme', r: 'V' }, { t: 'nicht,', r: 'N' }, { t: 'weil', r: 'N' }, { t: 'ich', r: 'S' }, { t: 'heute', r: 'N' }, { t: 'arbeiten', r: 'P' }, { t: 'muss.', r: 'V' }], note: "Ordre inverse du français : travailler dois." },
+      { id: 9, level: 'B1', rules: ['v2', 'sep', 'akk'], fr: "Aujourd'hui, nous faisons les courses au supermarché.", de: "Heute kaufen wir im Supermarkt ein.", hint: ['heute', 'einkaufen', 'wir', 'in + dem Supermarkt'], reflex: "Inversion « kaufen wir », lieu statique « im Supermarkt » (Dativ), puis particule « ein » à la fin.", tokens: [{ t: 'Heute', r: 'N' }, { t: 'kaufen', r: 'V' }, { t: 'wir', r: 'S' }, { t: 'im Supermarkt', r: 'D' }, { t: 'ein.', r: 'P' }], note: "im = contraction de in dem." },
+      { id: 10, level: 'B1', rules: ['weil', 'sep'], fr: "Je suis fatigué parce que je me lève tôt.", de: "Ich bin müde, weil ich früh aufstehe.", hint: ['ich', 'sein', 'müde', 'weil', 'früh', 'aufstehen'], reflex: "Rejeté à la fin par « weil », le verbe rejoint sa particule « auf » et ils se recollent.", tokens: [{ t: 'Ich', r: 'S' }, { t: 'bin', r: 'V' }, { t: 'müde,', r: 'N' }, { t: 'weil', r: 'N' }, { t: 'ich', r: 'S' }, { t: 'früh', r: 'N' }, { t: 'aufstehe.', r: 'V' }], note: "Séparable + subordonnée = soudure." },
+      { id: 11, level: 'B1', rules: ['v2', 'mod', 'dat'], fr: "Demain, je veux aider mon ami.", de: "Morgen will ich meinem Freund helfen.", hint: ['morgen', 'wollen', 'ich', 'mein', 'Freund (m.)', 'helfen'], reflex: "Inversion V2 + tenaille modale + verbe « helfen » qui impose toujours le Dativ.", tokens: [{ t: 'Morgen', r: 'N' }, { t: 'will', r: 'V' }, { t: 'ich', r: 'S' }, { t: 'meinem Freund', r: 'D' }, { t: 'helfen.', r: 'P' }], note: "helfen = toujours Dativ." },
+      { id: 12, level: 'B1', rules: ['weil', 'dat', 'akk'], fr: "Je souris parce que tu me donnes un café.", de: "Ich lächle, weil du mir einen Kaffee gibst.", hint: ['ich', 'lächeln', 'weil', 'du', 'mir', 'ein Kaffee (m.)', 'geben'], reflex: "« gibst » va à la fin après « weil », et le pronom Dativ « mir » précède « einen Kaffee ».", tokens: [{ t: 'Ich', r: 'S' }, { t: 'lächle,', r: 'V' }, { t: 'weil', r: 'N' }, { t: 'du', r: 'S' }, { t: 'mir', r: 'D' }, { t: 'einen Kaffee', r: 'A' }, { t: 'gibst.', r: 'V' }], note: "geben change de voyelle : e → i." }
     ];
 
     const IMPROV_SCENARIOS = [
       {
-        emoji: '☕',
-        level: 'A1-A2',
-        title: 'Commander au café',
-        context: "Tu arrives pressé(e) dans un café berlinois. Commande quelque chose à boire, dis pourquoi tu es pressé(e) et précise où tu vas t'asseoir.",
-        constraints: ['1× Verbe de modalité (möchten / können)', '1× Akkusativ (einen Kaffee / einen Tee)', '1× Subordonnée avec « weil »'],
-        modelDe: "Ich möchte einen Kaffee bestellen, weil ich nicht viel Zeit habe. Kann ich mich an den Tisch dort setzen?",
-        modelFr: "Je voudrais commander un café parce que je n'ai pas beaucoup de temps. Puis-je m'asseoir à la table là-bas ?",
-        modelComment: "« möchte ... bestellen » crée la tenaille verbale. « einen Kaffee » marque l'Akkusativ masculin. « weil ... habe » rejette le verbe à la fin."
+        emoji: '☕', level: 'A1-A2', title: 'Commander au café',
+        context: "Tu arrives pressé(e) dans un café berlinois. Commande à boire, explique pourquoi tu n'as pas de temps et demande où t'asseoir.",
+        constraints: ['1× Verbe de modalité', '1× Akkusativ (einen Kaffee / Tee)', '1× Subordonnée avec « weil »'],
+        modelDe: "Ich möchte einen Kaffee bestellen, weil ich nicht viel Zeit habe. Kann ich an dem Tisch sitzen?",
+        modelFr: "Je voudrais commander un café parce que je n'ai pas beaucoup de temps. Puis-je m'asseoir à la table ?",
+        modelComment: "« möchte ... bestellen » forme la tenaille modale, « einen Kaffee » est à l'Akkusativ masculin, « weil ... habe » renvoie le verbe à la fin."
       },
       {
-        emoji: '⏰',
-        level: 'A1-A2',
-        title: 'Expliquer un retard',
-        context: "Tu as 15 minutes de retard à un rendez-vous avec un ami. Excuse-toi, explique que tu t'es levé(e) tard et que tu dois encore appeler quelqu'un.",
-        constraints: ['1× Inversion V2 (Heute / Jetzt...)', '1× Particule séparable (aufstehen / anrufen)', '1× Subordonnée avec « weil »'],
+        emoji: '⏰', level: 'A1-A2', title: 'Expliquer un retard',
+        context: "Tu as 15 minutes de retard à un rendez-vous. Excuse-toi, dis que tu te lèves tard et que tu vas appeler ton ami.",
+        constraints: ['1× Inversion V2 (Heute / Jetzt)', '1× Particule séparable', '1× Subordonnée avec « weil »'],
         modelDe: "Es tut mir leid, weil ich heute spät aufstehe. Jetzt rufe ich meinen Freund an.",
         modelFr: "Je suis désolé(e), parce que je me lève tard aujourd'hui. Maintenant, j'appelle mon ami.",
-        modelComment: "Dans « weil ich ... aufstehe », la particule reste soudée à la fin. Dans la seconde phrase, « Jetzt » provoque l'inversion « rufe ich » et « an » est rejeté en fin de phrase."
+        modelComment: "Soudure de « aufstehe » en fin de subordonnée, puis inversion « rufe ich » avec « an » en fin de phrase."
       },
       {
-        emoji: '🛒',
-        level: 'B1',
-        title: 'Faire les courses',
-        context: "Tu organises un dîner chez toi. Dis ce que tu dois acheter aujourd'hui, avec qui tu vas cuisiner et pourquoi tu veux aider ton ami.",
-        constraints: ['1× Inversion V2 (Heute / Morgen...)', '1× Verbe de modalité + infinitif', '1× Dativ (meinem Freund / im Supermarkt)'],
+        emoji: '🛒', level: 'B1', title: 'Préparer un dîner',
+        context: "Dis ce que tu dois acheter aujourd'hui au supermarché et pourquoi tu veux aider ton ami à cuisiner.",
+        constraints: ['1× Inversion V2', '1× Modal + infinitif', '1× Dativ (meinem Freund / im Supermarkt)'],
         modelDe: "Heute muss ich im Supermarkt einkaufen. Ich will meinem Freund helfen, weil wir zusammen kochen.",
         modelFr: "Aujourd'hui je dois faire les courses au supermarché. Je veux aider mon ami parce que nous cuisinons ensemble.",
-        modelComment: "« im Supermarkt » est un Dativ de lieu statique. « helfen » impose également le Dativ (« meinem Freund »). La particule « ein » reste soudée à l'infinitif « einkaufen »."
-      },
-      {
-        emoji: '🛋️',
-        level: 'B1',
-        title: 'Parler de son week-end',
-        context: "Un collègue te demande ce que tu veux faire ce week-end. Explique que tu veux rester à la maison, lire un livre et boire un café.",
-        constraints: ['1× Position 2 avec complément de temps', '1× Dativ (zu Hause / auf dem Tisch)', '1× Akkusativ (ein Buch / einen Kaffee)'],
-        modelDe: "Am Wochenende will ich zu Hause bleiben. Ich trinke einen Kaffee und lese das Buch, das auf dem Tisch liegt.",
-        modelFr: "Le week-end, je veux rester à la maison. Je bois un café et je lis le livre qui est sur la table.",
-        modelComment: "« Am Wochenende » en place 1 entraîne l'inversion « will ich ». « zu Hause » et « auf dem Tisch » utilisent le Dativ statique."
+        modelComment: "« im Supermarkt » (lieu statique) et « meinem Freund » (après helfen) sont tous deux au Dativ."
       }
     ];
 
@@ -707,62 +500,281 @@
       {
         category: 'Noms (Ingrédients)',
         items: [
-          { de: 'der Kaffee', fr: 'le café', note: 'm. → Akk: den / einen' },
-          { de: 'der Tee', fr: 'le thé', note: 'm. → Akk: den / einen' },
-          { de: 'der Freund', fr: "l'ami", note: 'm. → Dat: dem / meinem' },
-          { de: 'der Tisch', fr: 'la table', note: 'm. → Dat: dem Tisch' },
-          { de: 'der Supermarkt', fr: 'le supermarché', note: 'm. → im Supermarkt' },
-          { de: 'das Buch', fr: 'le livre', note: 'n. → invariant Akk.' },
-          { de: 'das Büro', fr: 'le bureau', note: 'n. → im Büro' },
-          { de: 'die Arbeit', fr: 'le travail', note: 'f. → invariant Akk.' },
-          { de: 'die Zeit', fr: 'le temps', note: 'f. → viel Zeit' }
+          { de: 'der Kaffee', fr: 'le café', note: 'pl. -s · Akk: den/einen' },
+          { de: 'der Tee', fr: 'le thé', note: 'pl. -s · Akk: den/einen' },
+          { de: 'der Freund', fr: "l'ami", note: 'pl. -e · Dat: dem/meinem' },
+          { de: 'der Tisch', fr: 'la table', note: 'pl. -e · Dat: dem Tisch' },
+          { de: 'der Supermarkt', fr: 'le supermarché', note: 'pl. Supermärkte · im' },
+          { de: 'das Buch', fr: 'le livre', note: 'pl. Bücher · n. invariant' },
+          { de: 'das Büro', fr: 'le bureau', note: 'pl. -s · im Büro' },
+          { de: 'die Arbeit', fr: 'le travail', note: 'pl. -en · f. invariant' },
+          { de: 'die Zeit', fr: 'le temps', note: 'pl. -en · viel Zeit' }
         ]
       },
       {
         category: 'Verbes (Techniques)',
         items: [
-          { de: 'kaufen', fr: 'acheter', note: 'régulier (+ Akk)' },
-          { de: 'einkaufen', fr: 'faire les courses', note: 'séparable (ein...)' },
-          { de: 'anrufen', fr: 'appeler (tél.)', note: 'séparable (an... + Akk)' },
-          { de: 'aufstehen', fr: 'se lever', note: 'séparable (auf...)' },
-          { de: 'geben', fr: 'donner', note: 'du gibst (+ Dat + Akk)' },
+          { de: 'kaufen / einkaufen', fr: 'acheter / faire les courses', note: '+ Akk / séparable' },
+          { de: 'anrufen', fr: 'appeler au tél.', note: 'séparable + Akk' },
+          { de: 'aufstehen', fr: 'se lever', note: 'séparable (sein)' },
+          { de: 'geben', fr: 'donner', note: 'du gibst · + Dat + Akk' },
           { de: 'helfen', fr: 'aider', note: 'toujours + Dativ' },
-          { de: 'trinken', fr: 'boire', note: 'fort (+ Akk)' },
-          { de: 'bleiben', fr: 'rester', note: 'régulier' },
-          { de: 'liegen', fr: 'être posé/couché', note: 'statique (+ Dativ)' },
-          { de: 'können / müssen / wollen', fr: 'pouvoir / devoir / vouloir', note: 'modaux (+ infinitif fin)' }
+          { de: 'trinken', fr: 'boire', note: 'fort + Akk' },
+          { de: 'liegen / stehen', fr: 'être couché / debout', note: 'statique + Dativ' },
+          { de: 'können / müssen / wollen', fr: 'pouvoir / devoir / vouloir', note: 'modaux' }
         ]
       },
       {
         category: 'Connecteurs & Repères',
         items: [
-          { de: 'heute', fr: "aujourd'hui", note: 'déclenche V2' },
-          { de: 'morgen', fr: 'demain', note: 'déclenche V2' },
-          { de: 'jetzt', fr: 'maintenant', note: 'déclenche V2' },
+          { de: 'heute / morgen / jetzt', fr: "aujourd'hui / demain / maintenant", note: 'V2' },
           { de: 'früh / spät', fr: 'tôt / tard', note: 'adverbes' },
           { de: 'zu Hause', fr: 'à la maison', note: 'Dativ figé' },
-          { de: 'weil', fr: 'parce que', note: 'verbe conjugué à la fin' }
+          { de: 'weil / dass / ob', fr: 'parce que / que / si', note: 'verbe à la fin' }
         ]
       }
     ];
 
+    const LESSON_THEMES = [
+      'Toutes',
+      'Syntaxe & ordre des mots',
+      'Cas & déclinaisons',
+      'Verbes & temps',
+      'Subordonnées & connecteurs',
+      'Passif & subjonctif',
+      'Style & C1'
+    ];
+
+    // 32 LEÇONS CONTRASTIVES FR / DE (A1-A2, B1, B2, C1)
+    const GRAMMAR_LESSONS = [
+      // --- A1-A2 (8 leçons) ---
+      { id: 'l01', level: 'A1-A2', theme: 'Syntaxe & ordre des mots', ruleId: 'v2', title: '1. La loi V2 (Verbe en 2e position)',
+        reflex: 'En français, on garde Sujet–Verbe après « Aujourd’hui ». En allemand, « Heute » prend la place 1 et impose l’inversion « kaufe ich ».',
+        rule: 'Dans toute phrase déclarative principale, le verbe conjugué occupe strictement la 2e position logique (un groupe de mots = 1 place).',
+        ex: [['Heute kaufe ich einen Kaffee.', 'Aujourd’hui, j’achète un café.'], ['Morgen gehen wir ins Kino.', 'Demain, nous allons au cinéma.']],
+        trap: 'Ne jamais placer deux groupes devant le verbe (ex. *Heute ich kaufe...).' },
+      { id: 'l02', level: 'A1-A2', theme: 'Syntaxe & ordre des mots', ruleId: null, title: '2. La phrase interrogative (Ja/Nein & W-Fragen)',
+        reflex: 'Pas de « est-ce que » en allemand : pour une question fermée, le verbe passe simplement en position 1.',
+        rule: 'Question ouverte : [W-Wort] + [Verbe V2] + [Sujet]. Question fermée (oui/non) : [Verbe V1] + [Sujet].',
+        ex: [['Wo wohnst du?', 'Où habites-tu ?'], ['Kommst du morgen mit?', 'Est-ce que tu viens demain ?']],
+        trap: 'Oublier d’inverser sujet et verbe après warum, wann ou wo.' },
+      { id: 'l03', level: 'A1-A2', theme: 'Cas & déclinaisons', ruleId: 'akk', title: '3. L’Akkusativ (COD)',
+        reflex: 'Le français ne modifie pas l’article du COD. En allemand, le masculin singulier bascule systématiquement : der → den, ein → einen.',
+        rule: 'Le COD répond à wen/was ? Seul le masculin singulier change par rapport au Nominatif (neutre, féminin et pluriel restent identiques).',
+        ex: [['Ich sehe den Mann.', 'Je vois l’homme.'], ['Wir kaufen einen Tisch.', 'Nous achetons une table.']],
+        trap: 'Appliquer « -en » au neutre (ex. *einen Buch au lieu de ein Buch).' },
+      { id: 'l04', level: 'A1-A2', theme: 'Cas & déclinaisons', ruleId: 'dat', title: '4. Le Dativ (COI & lieu statique)',
+        reflex: 'Au lieu d’ajouter « à », l’allemand modifie l’article : dem (m./n.), der (f.), den + -n (pluriel).',
+        rule: 'Le Dativ indique le destinataire (wem ?) et la position immobile. Au pluriel, on ajoute généralement un -n au nom.',
+        ex: [['Ich helfe dem Freund.', 'J’aide l’ami.'], ['Sie spielt mit den Kindern.', 'Elle joue avec les enfants.']],
+        trap: 'Oublier le -n du pluriel au Dativ ou utiliser l’Akkusativ avec « helfen / danken / gefallen ».' },
+      { id: 'l05', level: 'A1-A2', theme: 'Verbes & temps', ruleId: 'sep', title: '5. Verbes à particule séparable',
+        reflex: 'Le français garde le verbe soudé. L’allemand coupe le préfixe accentué (an-, auf-, ein-, mit-) et le renvoie tout à la fin.',
+        rule: 'Au présent simple, la base conjuguée reste en place 2 et la particule verrouille la proposition (tenaille verbale).',
+        ex: [['Ich stehe um 7 Uhr auf.', 'Je me lève à 7h.'], ['Wir kaufen heute ein.', 'Nous faisons les courses aujourd’hui.']],
+        trap: 'Détacher aussi les particules inséparables (be-, er-, ver-, ent-).' },
+      { id: 'l06', level: 'A1-A2', theme: 'Verbes & temps', ruleId: 'mod', title: '6. Les 6 verbes de modalité',
+        reflex: 'En français « je peux boire » reste groupé. En allemand, le modal est en place 2 et l’infinitif file à la fin.',
+        rule: 'können, müssen, dürfen, sollen, wollen, mögen : 1re et 3e pers. sing. identiques sans terminaison (ich/er kann, muss, will).',
+        ex: [['Ich muss heute arbeiten.', 'Je dois travailler aujourd’hui.'], ['Darf ich hier sitzen?', 'Puis-je m’asseoir ici ?']],
+        trap: 'Confondre « müssen » (obligation) et « dürfen » (permission) à la forme négative.' },
+      { id: 'l07', level: 'A1-A2', theme: 'Subordonnées & connecteurs', ruleId: 'weil', title: '7. Subordonnée causale avec « weil »',
+        reflex: '« Parce que » ne change pas l’ordre en français. « weil » déclenche la virgule et rejette le verbe conjugué à la toute fin.',
+        rule: 'Structure : [Principale], weil [Sujet] [Compléments] [Verbe conjugué]. Les particules séparables se ressoudent.',
+        ex: [['Ich bleibe hier, weil ich müde bin.', 'Je reste ici parce que je suis fatigué.'], ['Er lacht, weil wir anrufen.', 'Il rit parce que nous appelons.']],
+        trap: 'Oublier la virgule devant « weil » ou laisser le verbe en place 2.' },
+      { id: 'l08', level: 'A1-A2', theme: 'Syntaxe & ordre des mots', ruleId: null, title: '8. La négation : « nicht » vs « kein »',
+        reflex: 'Le français utilise « ne… pas » pour presque tout. L’allemand réserve « kein » aux noms sans article ou avec « ein/eine ».',
+        rule: 'kein se décline comme ein (keinen Kaffee, keine Zeit). nicht nie un verbe, un adjectif ou un nom défini.',
+        ex: [['Ich habe keinen Hunger.', 'Je n’ai pas faim.'], ['Das ist nicht richtig.', 'Ce n’est pas correct.']],
+        trap: 'Écrire *nicht ein Kaffee au lieu de keinen Kaffee.' },
+
+      // --- B1 (8 leçons) ---
+      { id: 'l09', level: 'B1', theme: 'Cas & déclinaisons', ruleId: 'dat', title: '9. Prépositions mixtes (Wechselpräpositionen)',
+        reflex: 'Une même préposition française (« sur, dans ») correspond à deux cas en allemand selon le mouvement ou l’immobilité.',
+        rule: 'an, auf, hinter, in, neben, über, unter, vor, zwischen : Wo ? (statique) → Dativ. Wohin ? (direction) → Akkusativ.',
+        ex: [['Das Buch liegt auf dem Tisch.', 'Le livre est posé sur la table (Wo?).'], ['Ich lege das Buch auf den Tisch.', 'Je pose le livre sur la table (Wohin?).']],
+        trap: 'Confondre liegen/stehen/sitzen (statique) avec legen/stellen/setzen (action).' },
+      { id: 'l10', level: 'B1', theme: 'Cas & déclinaisons', ruleId: null, title: '10. Le Génitif & ses prépositions',
+        reflex: 'Le français utilise « de ». L’allemand marque le nom masculin/neutre par -s/-es et l’article par des/der.',
+        rule: 'Exprime la possession ou suit wegen, trotz, während, statt. Au masculin/neutre sing., on ajoute souvent -s (ou -es si le mot est court).',
+        ex: [['Die Farbe des Autos ist schön.', 'La couleur de la voiture est belle.'], ['Trotz des Regens gehen wir spazieren.', 'Malgré la pluie, nous allons nous promener.']],
+        trap: 'Ne pas ajouter -s/-es aux noms masculins/neutres.' },
+      { id: 'l11', level: 'B1', theme: 'Verbes & temps', ruleId: null, title: '11. Le Perfekt (passé composé de l’oral)',
+        reflex: 'Même mécanique qu’en français, mais le participe II (ge-…-t / -en) est rejeté à la fin et reste invariable.',
+        rule: 'haben/sein en place 2 + Participe II à la fin. « sein » s’utilise pour le déplacement (gehen, fahren) et le changement d’état (aufwachen, bleiben).',
+        ex: [['Ich habe gestern einen Film gesehen.', 'J’ai vu un film hier.'], ['Wir sind nach Berlin gefahren.', 'Nous sommes allés à Berlin.']],
+        trap: 'Utiliser « haben » avec « bleiben » ou « fahren ».' },
+      { id: 'l12', level: 'B1', theme: 'Verbes & temps', ruleId: null, title: '12. Le Präteritum des modaux, haben & sein',
+        reflex: 'En allemand parlé, on préfère le Perfekt pour les verbes courants, mais le Präteritum pour sein, haben et les modaux.',
+        rule: 'war, hatte, konnte, musste, wollte, durfte, sollte : pas de ge- et emploi direct en 2e position.',
+        ex: [['Gestern war ich im Büro.', 'Hier, j’étais au bureau.'], ['Ich konnte nicht kommen.', 'Je ne pouvais pas venir.']],
+        trap: 'Faire un Perfekt lourd avec « *Ich habe kommen gekonnt ».' },
+      { id: 'l13', level: 'B1', theme: 'Subordonnées & connecteurs', ruleId: 'weil', title: '13. « dass », « ob » et « wenn »',
+        reflex: 'Attention au « si » français : « si » conditionnel = wenn, « si » question indirecte = ob.',
+        rule: 'Toutes ces conjonctions sont subordonnantes : elles envoient le verbe conjugué à la toute fin.',
+        ex: [['Ich weiß, dass du recht hast.', 'Je sais que tu as raison.'], ['Ich frage, ob er heute kommt.', 'Je demande s’il vient aujourd’hui.']],
+        trap: 'Confondre dass (conjonction) et das (article/pronom).' },
+      { id: 'l14', level: 'B1', theme: 'Subordonnées & connecteurs', ruleId: 'mod', title: '14. Subordonnée + verbe de modalité',
+        reflex: 'L’ordre final est l’exact miroir inversé du français (« dois travailler » → « arbeiten muss »).',
+        rule: 'Dans une subordonnée, l’infinitif se place juste avant le modal conjugué qui ferme la proposition.',
+        ex: [['..., weil ich früh aufstehen muss.', '...parce que je dois me lever tôt.'], ['..., dass er gut Deutsch sprechen kann.', '...qu’il sait bien parler allemand.']],
+        trap: 'Laisser le modal avant l’infinitif (*weil ich muss arbeiten).' },
+      { id: 'l15', level: 'B1', theme: 'Cas & déclinaisons', ruleId: null, title: '15. Déclinaison de l’adjectif épithète',
+        reflex: 'En français l’adjectif s’accorde en genre/nombre. En allemand, sa terminaison dépend aussi du cas ET du déterminant devant lui.',
+        rule: 'Après der/die/das : souvent -e ou -en. Après ein/mein : l’adjectif porte la marque du genre si l’article ne la porte pas (ein guter Tag).',
+        ex: [['Der neue Tisch ist groß.', 'La nouvelle table est grande.'], ['Ich trinke einen heißen Kaffee.', 'Je bois un café chaud.']],
+        trap: 'Oublier la marque -en à l’Akkusativ masculin et au Dativ pluriel.' },
+      { id: 'l16', level: 'B1', theme: 'Syntaxe & ordre des mots', ruleId: null, title: '16. Ordre des compléments (TeKaMoLo)',
+        reflex: 'L’allemand suit un ordre logique très rigide là où le français est plus flexible.',
+        rule: 'Temporal (quand ?) → Kausal (pourquoi ?) → Modal (comment ?) → Lokal (où ?).',
+        ex: [['Ich fahre heute wegen des Wetters schnell nach Hause.', 'Je rentre vite à la maison aujourd’hui à cause de la météo.'], ['Er arbeitet morgen gern im Café.', 'Il travaille volontiers au café demain.']],
+        trap: 'Mettre le lieu systématiquement avant le temps comme en anglais ou français.' },
+
+      // --- B2 (8 leçons) ---
+      { id: 'l17', level: 'B2', theme: 'Passif & subjonctif', ruleId: null, title: '17. Vorgangspassiv (Passif de procès)',
+        reflex: 'Le français utilise « être » pour le passif. L’allemand utilise « werden » pour l’action en cours.',
+        rule: '[werden conjugué] + ... + [Participe II]. L’agent s’introduit avec « von + Dativ », la cause avec « durch + Akkusativ ».',
+        ex: [['Das Buch wird von vielen Menschen gelesen.', 'Le livre est lu par beaucoup de gens.'], ['Die Straße wurde gestern repariert.', 'La rue a été réparée hier.']],
+        trap: 'Traduire « est réparé » par *ist repariert alors que l’action est en train d’être faite.' },
+      { id: 'l18', level: 'B2', theme: 'Passif & subjonctif', ruleId: null, title: '18. Zustandspassiv (Passif d’état)',
+        reflex: 'Contrairement au passif d’action (werden), l’état résultant se forme avec « sein ».',
+        rule: '[sein conjugué] + [Participe II]. Il décrit le résultat acquis d’une action terminée.',
+        ex: [['Das Fenster ist geöffnet.', 'La fenêtre est ouverte (état).'], ['Die Arbeit ist erledigt.', 'Le travail est fait.']],
+        trap: 'Utiliser sein pour une action dynamique.' },
+      { id: 'l19', level: 'B2', theme: 'Passif & subjonctif', ruleId: null, title: '19. Konjunktiv II (Irréel & politesse)',
+        reflex: 'Le français utilise le conditionnel ou l’imparfait après « si ». L’allemand utilise würde + infinitif ou les formes fortes (wäre, hätte, könnte).',
+        rule: 'Hypothèse irréelle au présent : wenn + Konj. II, dann + Konj. II. Au passé : hätte/wäre + Participe II.',
+        ex: [['Wenn ich Zeit hätte, würde ich dir helfen.', 'Si j’avais du temps, je t’aiderais.'], ['Könnten Sie mir helfen?', 'Pourriez-vous m’aider ?']],
+        trap: 'Mettre « würde » avec sein, haben ou les modaux (*würde haben au lieu de hätte).' },
+      { id: 'l20', level: 'B2', theme: 'Subordonnées & connecteurs', ruleId: null, title: '20. Propositions relatives (Relativsätze)',
+        reflex: 'Le pronom relatif prend le genre/nombre de l’antécédent, mais le CAS dépend de sa fonction dans la relative.',
+        rule: 'Virgules obligatoires autour de la relative et rejet du verbe conjugué à la fin. Génitif relatif : dessen (m./n.), deren (f./pl.).',
+        ex: [['Der Mann, den ich gestern sah, ist Arzt.', 'L’homme que j’ai vu hier est médecin.'], ['Die Frau, deren Auto kaputt ist, wartet.', 'La femme dont la voiture est en panne attend.']],
+        trap: 'Accorder le cas du pronom relatif avec la principale au lieu de la relative.' },
+      { id: 'l21', level: 'B2', theme: 'Subordonnées & connecteurs', ruleId: null, title: '21. Propositions infinitives (um…zu / ohne…zu / statt…zu)',
+        reflex: 'Très proche du français « pour / sans / au lieu de + infinitif », mais « zu » colle toujours juste avant l’infinitif à la fin.',
+        rule: 'Avec un verbe séparable, « zu » s’insère entre la particule et la base : einzukaufen, anzurufen.',
+        ex: [['Ich lerne Deutsch, um in Berlin zu arbeiten.', 'J’apprends l’allemand pour travailler à Berlin.'], ['Er geht weg, ohne sich zu verabschieden.', 'Il part sans dire au revoir.']],
+        trap: 'Utiliser « um…zu » quand les deux propositions ont des sujets différents (il faut « damit »).' },
+      { id: 'l22', level: 'B2', theme: 'Subordonnées & connecteurs', ruleId: null, title: '22. Connecteurs doubles (sowohl…als auch, weder…noch)',
+        reflex: 'Permettent de structurer un discours argumenté avec une grande élégance.',
+        rule: 'sowohl… als auch (et… et), weder… noch (ni… ni), nicht nur… sondern auch (non seulement… mais aussi), zwar… aber (certes… mais).',
+        ex: [['Er spricht sowohl Deutsch als auch Englisch.', 'Il parle à la fois allemand et anglais.'], ['Zwar regnet es, aber ich gehe joggen.', 'Certes il pleut, mais je vais courir.']],
+        trap: 'Ajouter une négation « nicht » avec « weder… noch » (double négation interdite).' },
+      { id: 'l23', level: 'B2', theme: 'Verbes & temps', ruleId: null, title: '23. Verbes à préposition fixe & Pronominaladverbien',
+        reflex: '« J’y pense » devient « Ich denke daran ». La préposition fusionne avec da(r)- pour les choses, wo(r)- pour les questions.',
+        rule: 'warten auf (+Akk), sich interessieren für (+Akk), träumen von (+Dat). Devant une voyelle, on ajoute -r- (darauf, worüber).',
+        ex: [['Woran denkst du gerade?', 'À quoi penses-tu en ce moment ?'], ['Ich freue mich darauf, dich zu sehen.', 'Je me réjouis de te voir.']],
+        trap: 'Utiliser « darauf » pour une personne (il faut « auf ihn / auf sie »).' },
+      { id: 'l24', level: 'B2', theme: 'Cas & déclinaisons', ruleId: null, title: '24. La déclinaison faible (N-Deklination)',
+        reflex: 'Certains noms masculins prennent -n ou -en à tous les cas sauf au Nominatif singulier.',
+        rule: 'Concerne surtout les noms masculins animés en -e (der Kunde, der Kollege) et en -ent/-ist/-ant (der Student, der Journalist).',
+        ex: [['Ich spreche mit dem Studenten.', 'Je parle avec l’étudiant.'], ['Kennst du den neuen Kollegen?', 'Connais-tu le nouveau collègue ?']],
+        trap: 'Oublier le -n à l’Akkusativ ou au Dativ singulier.' },
+
+      // --- C1 (8 leçons) ---
+      { id: 'l25', level: 'C1', theme: 'Passif & subjonctif', ruleId: null, title: '25. Konjunktiv I (Discours indirect)',
+        reflex: 'Utilisé dans la presse et le style soutenu pour rapporter des propos sans les valider.',
+        rule: 'Rad. + -e, -est, -e, -en, -et, -en (ex. er sei, er habe, er könne). Si la forme est identique à l’indicatif, on bascule sur le Konjunktiv II.',
+        ex: [['Er sagt, er sei morgen in Hamburg.', 'Il dit qu’il sera à Hambourg demain.'], ['Sie behauptet, sie habe nichts gesehen.', 'Elle affirme qu’elle n’a rien vu.']],
+        trap: 'Utiliser le Konjunktiv I quand il est indiscernable de l’indicatif (ex. « sie gehen » → « sie gingen »).' },
+      { id: 'l26', level: 'C1', theme: 'Style & C1', ruleId: null, title: '26. Participe étendu (Erweitertes Attribut)',
+        reflex: 'Là où le français met une relative à droite du nom, l’allemand académique place tout le groupe participial entre l’article et le nom.',
+        rule: '[Article] + [Compléments] + [Participe I ou II décliné] + [Nom].',
+        ex: [['Das gestern von mir gelesene Buch.', 'Le livre que j’ai lu hier.'], ['Die schnell wachsende Wirtschaft.', 'L’économie qui croît rapidement.']],
+        trap: 'Confondre Participe I (action active/en cours) et Participe II (action passive/achevée).' },
+      { id: 'l27', level: 'C1', theme: 'Style & C1', ruleId: null, title: '27. Nominalisation & style administratif',
+        reflex: 'L’allemand C1 adore transformer une subordonnée verbale en un seul groupe nominal introduit par une préposition.',
+        rule: 'weil → wegen (+Gén.) · obwohl → trotz (+Gén.) · als/wenn → bei (+Dat.) · damit → zwecks (+Gén.) / zur (+Dat.).',
+        ex: [['Wegen des starken Regens blieb er dort.', 'Parce qu’il pleuvait fort, il est resté là-bas.'], ['Bei seiner Ankunft begann das Fest.', 'Lors de son arrivée, la fête a commencé.']],
+        trap: 'Garder une subordonnée verbale après une préposition (ex. *trotz es regnet).' },
+      { id: 'l28', level: 'C1', theme: 'Style & C1', ruleId: null, title: '28. Constructions verbe-nom (Funktionsverbgefüge)',
+        reflex: 'Expressions figées où le nom porte le sens et le verbe n’est qu’un support grammatical (ex. prendre une décision).',
+        rule: 'eine Entscheidung treffen (décider), zur Verfügung stellen (mettre à disposition), in Kauf nehmen (accepter un inconvénient).',
+        ex: [['Wir müssen eine Entscheidung treffen.', 'Nous devons prendre une décision.'], ['Diese Daten stehen zur Verfügung.', 'Ces données sont à disposition.']],
+        trap: 'Traduire le verbe support mot à mot depuis le français.' },
+      { id: 'l29', level: 'C1', theme: 'Passif & subjonctif', ruleId: null, title: '29. Alternatives au passif (sich lassen, sein + zu)',
+        reflex: 'Des tournures très naturelles pour exprimer la possibilité ou l’obligation sans répéter « können/müssen + werden ».',
+        rule: '« Das lässt sich machen » (= kann gemacht werden). « Das ist leicht zu lösen » (= kann leicht gelöst werden).',
+        ex: [['Das Problem lässt sich schnell lösen.', 'Le problème peut être résolu rapidement.'], ['Dieser Text ist kaum zu verstehen.', 'Ce texte est difficile à comprendre.']],
+        trap: 'Oublier le pronom réfléchi « sich » dans la structure avec lassen.' },
+      { id: 'l30', level: 'C1', theme: 'Style & C1', ruleId: null, title: '30. Les particules modales (doch, ja, halt, eben, mal)',
+        reflex: 'Quasi intraduisibles mot à mot, elles donnent l’intonation, l’évidence ou la nuance émotionnelle de la phrase.',
+        rule: 'Se placent toujours au milieu de la phrase (Mittelfeld), jamais en position 1, et ne sont pas accentuées.',
+        ex: [['Das weißt du doch!', 'Tu le sais bien quand même !'], ['Komm mal kurz her!', 'Viens donc un instant par ici !']],
+        trap: 'Les placer en début de phrase ou traduire leur sens littéral.' },
+      { id: 'l31', level: 'C1', theme: 'Verbes & temps', ruleId: null, title: '31. Modaux à valeur subjective (épistémique)',
+        reflex: 'Les verbes de modalité expriment aussi le degré de certitude ou la rumeur (comme « il doit être parti »).',
+        rule: 'muss (quasi certain), dürfte (probable), könnte (possible), soll (selon une rumeur), will (il prétend que).',
+        ex: [['Er soll sehr reich sein.', 'On dit qu’il est très riche.'], ['Sie dürfte schon zu Hause sein.', 'Elle devrait déjà être à la maison.']],
+        trap: 'Confondre « soll » (on dit que) et « will » (il prétend lui-même que).' },
+      { id: 'l32', level: 'C1', theme: 'Syntaxe & ordre des mots', ruleId: null, title: '32. Double infinitif & syntaxe avancée (Ersatzinfinitiv)',
+        reflex: 'Dans une subordonnée au Perfekt avec un modal, l’auxiliaire « haben » passe exceptionnellement DEVANT les deux infinitifs.',
+        rule: 'Au lieu de [Inf. + Inf. + haben], l’ordre devient : [haben] + [Infinitif] + [Modal infinitif].',
+        ex: [['..., weil er nicht hat kommen können.', '...parce qu’il n’a pas pu venir.'], ['..., dass ich es nicht habe tun wollen.', '...que je n’ai pas voulu le faire.']],
+        trap: 'Mettre « hat » tout à la fin (*weil er nicht kommen können hat).' }
+    ];
+
     // =========================================================================
-    // 2. ÉTAT DE L'APPLICATION
+    // 2. ÉTAT & PERSISTANCE LOCALSTORAGE
     // =========================================================================
+
+    const STORAGE_KEY = 'kuchengrammatik_v2_state';
 
     const state = {
       level: 'ALL',
-      activeRules: new Set(RULES.map(r => r.id)), // Toutes actives au départ
+      lessonTheme: 'ALL',
+      activeRules: new Set(RULES.map(r => r.id)),
       currentChallenge: null,
       lastChallengeId: null,
       currentImprovIndex: -1,
       score: 0,
       streak: 0,
-      alreadyScoredCurrent: false
+      alreadyScoredCurrent: false,
+      masteredLessons: new Set(),
+      activeModalLessonId: null
     };
 
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (typeof data.score === 'number') state.score = data.score;
+        if (typeof data.streak === 'number') state.streak = data.streak;
+        if (Array.isArray(data.masteredLessons)) {
+          state.masteredLessons = new Set(data.masteredLessons);
+        }
+      } catch (e) {
+        console.warn('Lecture localStorage impossible', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          score: state.score,
+          streak: state.streak,
+          masteredLessons: Array.from(state.masteredLessons)
+        }));
+      } catch (e) {
+        console.warn('Sauvegarde localStorage impossible', e);
+      }
+    }
+
+    function updateStatsUI() {
+      document.getElementById('stat-score').textContent = state.score;
+      document.getElementById('stat-streak').textContent = state.streak;
+      const count = state.masteredLessons.size;
+      const total = GRAMMAR_LESSONS.length;
+      document.getElementById('stat-lessons').textContent = `${count}/${total}`;
+      document.getElementById('lessons-badge').textContent = `${count}/${total}`;
+      document.getElementById('lessons-progress-text').textContent = `${count} / ${total} maîtrisées`;
+    }
+
     // =========================================================================
-    // 3. UTILITAIRES UI & NORMALISATION
+    // 3. UTILITAIRES
     // =========================================================================
 
     function showToast(msg, icon = '✨') {
@@ -775,57 +787,41 @@
     }
 
     function normalizeSentence(str) {
-      return str
-        .toLowerCase()
-        .replace(/[.,!?;:"'„“]/g, '')
-        .replace(/\s+/g, ' ')
-        .trim();
+      return str.toLowerCase().replace(/[.,!?;:"'„“]/g, '').replace(/\s+/g, ' ').trim();
     }
 
-    function getRuleMeta(ruleId) {
-      return RULES.find(r => r.id === ruleId);
+    function insertAtCursor(el, char) {
+      const start = el.selectionStart ?? el.value.length;
+      const end = el.selectionEnd ?? el.value.length;
+      el.value = el.value.slice(0, start) + char + el.value.slice(end);
+      el.focus();
+      el.setSelectionRange(start + char.length, start + char.length);
     }
 
     function getRoleBadgeClasses(role) {
       switch (role) {
-        case 'S': return 'bg-steelLight text-steel border-[#bfd1e5]';
-        case 'V': return 'bg-[#fae8e2] text-terracotta border-[#ebc0b2]';
-        case 'P': return 'bg-plumLight text-plum border-[#d9cbe1]';
-        case 'A': return 'bg-sageLight text-sage border-[#c7dbcf]';
-        case 'D': return 'bg-mustardLight text-[#8f6412] border-[#e8d19e]';
-        default: return 'bg-linen text-slateDark border-[#dcd1c1]';
+        case 'S': return 'bg-steelLight text-steel border-[#93C5FD]';
+        case 'V': return 'bg-[#FFEDD5] text-terracotta border-[#FDBA74]';
+        case 'P': return 'bg-plumLight text-plum border-[#C4B5FD]';
+        case 'A': return 'bg-sageLight text-sage border-[#86EFAC]';
+        case 'D': return 'bg-mustardLight text-mustard border-[#FCD34D]';
+        default: return 'bg-linen text-slateDark border-[#D6C9B8]';
       }
     }
 
     function getRoleLabel(role) {
-      switch (role) {
-        case 'S': return 'Sujet';
-        case 'V': return 'Verbe conjugué';
-        case 'P': return 'Particule / Infinitif';
-        case 'A': return 'Akkusativ';
-        case 'D': return 'Dativ';
-        default: return 'Repère';
-      }
-    }
-
-    function insertAtCursor(inputEl, char) {
-      const start = inputEl.selectionStart ?? inputEl.value.length;
-      const end = inputEl.selectionEnd ?? inputEl.value.length;
-      inputEl.value = inputEl.value.slice(0, start) + char + inputEl.value.slice(end);
-      inputEl.focus();
-      inputEl.setSelectionRange(start + char.length, start + char.length);
+      return ({ S: 'Sujet', V: 'Verbe', P: 'Part./Inf.', A: 'Akkusativ', D: 'Dativ' })[role] || 'Repère';
     }
 
     // =========================================================================
-    // 4. RENDU DES RÈGLES & FILTRAGE DES DÉFIS
+    // 4. LA RECETTE
     // =========================================================================
 
     function getMatchingChallenges() {
       return CHALLENGES.filter(ch => {
-        const levelOk = state.level === 'ALL' || ch.level === state.level;
+        const levelOk = state.level === 'ALL' || state.level === 'B2' || state.level === 'C1' || ch.level === state.level;
         if (!levelOk) return false;
         if (state.activeRules.size === 0) return true;
-        // Le défi doit contenir au moins une des règles sélectionnées
         return ch.rules.some(r => state.activeRules.has(r));
       });
     }
@@ -833,82 +829,51 @@
     function renderRules() {
       const container = document.getElementById('rules-container');
       container.innerHTML = '';
-
       RULES.forEach(rule => {
         const active = state.activeRules.has(rule.id);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition flex items-center gap-2 ${
-          active
-            ? 'bg-slateDark text-cream border-slateDark shadow-sm'
-            : 'bg-cream text-slateSoft border-[#DFD5C6] hover:border-slateSoft'
+          active ? 'bg-slateDark text-cream border-slateDark shadow-sm' : 'bg-cream text-slateSoft border-[#E2D9CB] hover:border-slateSoft'
         }`;
         btn.innerHTML = `<span>${active ? '✓' : '+'}</span><span>${rule.label}</span>`;
         btn.addEventListener('click', () => {
-          if (state.activeRules.has(rule.id)) {
-            state.activeRules.delete(rule.id);
-          } else {
-            state.activeRules.add(rule.id);
-          }
+          if (state.activeRules.has(rule.id)) state.activeRules.delete(rule.id);
+          else state.activeRules.add(rule.id);
           renderRules();
         });
         container.appendChild(btn);
       });
-
       const matches = getMatchingChallenges();
-      document.getElementById('matching-count').textContent =
-        matches.length > 0
-          ? `${matches.length} défi${matches.length > 1 ? 's' : ''} disponible${matches.length > 1 ? 's' : ''} avec cette sélection.`
-          : `Aucun défi exact pour cette combinaison — essaie d'élargir le niveau.`;
+      document.getElementById('matching-count').textContent = `${matches.length} défi${matches.length > 1 ? 's' : ''} disponible${matches.length > 1 ? 's' : ''}.`;
     }
-
-    // =========================================================================
-    // 5. LOGIQUE DU MODE 1 : LA RECETTE
-    // =========================================================================
 
     function loadNewChallenge() {
       const matches = getMatchingChallenges();
       if (matches.length === 0) {
-        showToast('Aucun défi trouvé avec ces filtres. Active plus de règles.', '⚠️');
+        showToast('Aucun défi pour cette sélection.', '⚠️');
         return;
       }
-
-      let pool = matches.length > 1 ? matches.filter(c => c.id !== state.lastChallengeId) : matches;
+      const pool = matches.length > 1 ? matches.filter(c => c.id !== state.lastChallengeId) : matches;
       const chosen = pool[Math.floor(Math.random() * pool.length)];
-
       state.currentChallenge = chosen;
       state.lastChallengeId = chosen.id;
       state.alreadyScoredCurrent = false;
 
-      // Reset UI
       document.getElementById('challenge-level-badge').textContent = chosen.level;
       document.getElementById('challenge-fr').textContent = chosen.fr;
       document.getElementById('challenge-reflex').textContent = chosen.reflex;
-
-      // Badges des règles du défi
-      const rulesBox = document.getElementById('challenge-active-rules');
-      rulesBox.innerHTML = chosen.rules
-        .map(rId => {
-          const meta = getRuleMeta(rId);
-          return `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white border border-[#DED2C2] text-slateDark">${meta.short}</span>`;
-        })
-        .join('');
-
-      // Indices (ingrédients)
+      document.getElementById('challenge-active-rules').innerHTML = chosen.rules.map(rId => {
+        const meta = RULES.find(r => r.id === rId);
+        return `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white border border-[#E5DDD0] text-slateDark">${meta.short}</span>`;
+      }).join('');
       const hintBox = document.getElementById('hint-box');
-      hintBox.innerHTML = chosen.hint
-        .map(word => `<span class="px-2.5 py-1 rounded-lg bg-white border border-[#d5e3db] text-xs font-medium text-slateDark">${word}</span>`)
-        .join('');
+      hintBox.innerHTML = chosen.hint.map(w => `<span class="px-2.5 py-1 rounded-lg bg-white border border-[#86EFAC] text-xs font-medium text-slateDark">${w}</span>`).join('');
       hintBox.classList.add('hidden');
-
-      // Réflexe replié par défaut
       document.getElementById('reflex-box').classList.add('hidden');
       document.getElementById('toggle-reflex-label').textContent = 'Voir le réflexe FR vs DE';
-
-      // Input & Feedback reset
       const input = document.getElementById('user-input');
       input.value = '';
-      input.focus();
       document.getElementById('feedback-area').classList.add('hidden');
       document.getElementById('next-btn').classList.add('hidden');
     }
@@ -916,123 +881,96 @@
     function checkAnswer() {
       const ch = state.currentChallenge;
       if (!ch) return;
-
       const userRaw = document.getElementById('user-input').value.trim();
       const userNorm = normalizeSentence(userRaw);
       const refNorm = normalizeSentence(ch.de);
-
       const userWords = userNorm ? userNorm.split(' ') : [];
       const refWords = refNorm.split(' ');
-
       const isExact = userNorm === refNorm;
 
-      // Mise à jour du score & streak (une seule fois par défi)
       if (!state.alreadyScoredCurrent) {
         if (isExact) {
           state.score += 1;
           state.streak += 1;
           state.alreadyScoredCurrent = true;
-          showToast('Parfait ! Belle maîtrise technique.', '👨‍🍳');
-        } else if (userRaw.length > 0) {
+          showToast('Parfait ! Belle maîtrise.', '👨‍🍳');
+        } else if (userRaw) {
           state.streak = 0;
         }
-        document.getElementById('stat-score').textContent = state.score;
-        document.getElementById('stat-streak').textContent = state.streak;
+        updateStatsUI();
+        saveState();
       }
 
-      // Bannière de feedback
       const banner = document.getElementById('feedback-banner');
       const emoji = document.getElementById('feedback-emoji');
       const title = document.getElementById('feedback-title');
       const diffOutput = document.getElementById('diff-output');
 
       if (isExact) {
-        banner.className = 'p-4 rounded-xl border bg-sageLight border-[#BDD6C7] flex items-start gap-3';
+        banner.className = 'p-4 rounded-xl border bg-sageLight border-[#86EFAC] flex items-start gap-3';
         emoji.textContent = '🎉';
         title.textContent = 'Excellent ! Ta phrase est exacte.';
         title.className = 'font-bold text-base text-sage';
       } else if (!userRaw) {
-        banner.className = 'p-4 rounded-xl border bg-linen border-[#DFD5C6] flex items-start gap-3';
+        banner.className = 'p-4 rounded-xl border bg-linen border-[#D6C9B8] flex items-start gap-3';
         emoji.textContent = '📖';
         title.textContent = 'Voici la solution commentée :';
         title.className = 'font-bold text-base text-slateDark';
       } else {
-        banner.className = 'p-4 rounded-xl border bg-[#fae8e2] border-[#ebc0b2] flex items-start gap-3';
+        banner.className = 'p-4 rounded-xl border bg-[#FFEDD5] border-[#FDBA74] flex items-start gap-3';
         emoji.textContent = '🧐';
-        title.textContent = 'Presque ! Compare ta proposition avec la structure attendue :';
+        title.textContent = 'Compare ta proposition avec la structure attendue :';
         title.className = 'font-bold text-base text-terracotta';
       }
 
-      // Comparaison visuelle mot à mot
       diffOutput.innerHTML = '';
       if (userRaw) {
         refWords.forEach((word, i) => {
           const match = userWords[i] === word;
           const span = document.createElement('span');
           span.className = `px-2 py-0.5 rounded-md font-medium border ${
-            match
-              ? 'bg-white text-sage border-[#c7dbcf]'
-              : 'bg-white text-terracotta border-[#ebc0b2] line-through decoration-terracotta/50'
+            match ? 'bg-white text-sage border-[#86EFAC]' : 'bg-white text-terracotta border-[#FDBA74]'
           }`;
           span.textContent = match ? ch.de.replace(/[.,!?]/g, '').split(' ')[i] : `${userWords[i] || '___'} → ${word}`;
           diffOutput.appendChild(span);
         });
       }
 
-      // Solution & décomposition colorée
       document.getElementById('solution-text').textContent = ch.de;
       document.getElementById('solution-note').textContent = '💡 ' + ch.note;
+      document.getElementById('breakdown-tokens').innerHTML = ch.tokens.map(tok => `
+        <div class="inline-flex flex-col items-center px-3 py-1.5 rounded-xl border ${getRoleBadgeClasses(tok.r)}">
+          <span class="font-semibold text-sm">${tok.t}</span>
+          <span class="text-[10px] opacity-80">${getRoleLabel(tok.r)}</span>
+        </div>
+      `).join('');
 
-      const breakdown = document.getElementById('breakdown-tokens');
-      breakdown.innerHTML = ch.tokens
-        .map(tok => `
-          <div class="inline-flex flex-col items-center px-3 py-1.5 rounded-xl border ${getRoleBadgeClasses(tok.r)}">
-            <span class="font-semibold text-sm">${tok.t}</span>
-            <span class="text-[10px] opacity-80">${getRoleLabel(tok.r)}</span>
-          </div>
-        `)
-        .join('');
-
-      // Ouvrir aussi le réflexe si erreur pour apprendre
       if (!isExact) {
         document.getElementById('reflex-box').classList.remove('hidden');
         document.getElementById('toggle-reflex-label').textContent = 'Masquer le réflexe FR vs DE';
       }
-
       document.getElementById('feedback-area').classList.remove('hidden');
       document.getElementById('next-btn').classList.remove('hidden');
     }
 
     // =========================================================================
-    // 6. LOGIQUE DU MODE 2 : LE SERVICE (IMPROVISATION)
+    // 5. LE SERVICE (IMPROVISATION)
     // =========================================================================
 
     function loadRandomImprov() {
-      const pool = IMPROV_SCENARIOS.filter(s => state.level === 'ALL' || s.level === state.level);
-      const list = pool.length > 0 ? pool : IMPROV_SCENARIOS;
-
-      let idx = Math.floor(Math.random() * list.length);
-      if (list.length > 1 && idx === state.currentImprovIndex) {
-        idx = (idx + 1) % list.length;
-      }
+      const idx = (state.currentImprovIndex + 1) % IMPROV_SCENARIOS.length;
       state.currentImprovIndex = idx;
-      const sc = list[idx];
-
+      const sc = IMPROV_SCENARIOS[idx];
       document.getElementById('improv-emoji').textContent = sc.emoji;
       document.getElementById('improv-level').textContent = sc.level;
       document.getElementById('improv-title').textContent = sc.title;
       document.getElementById('improv-context').textContent = sc.context;
-
-      const checklist = document.getElementById('improv-checklist');
-      checklist.innerHTML = sc.constraints
-        .map((c, i) => `
-          <label class="flex items-center gap-2.5 p-3 rounded-xl bg-cream border border-[#E5DACB] hover:border-sage cursor-pointer transition text-sm">
-            <input type="checkbox" class="w-4 h-4 accent-[#4A6B5D] rounded" />
-            <span class="text-slateDark font-medium leading-tight">${c}</span>
-          </label>
-        `)
-        .join('');
-
+      document.getElementById('improv-checklist').innerHTML = sc.constraints.map(c => `
+        <label class="flex items-center gap-2.5 p-3 rounded-xl bg-cream border border-[#E5DDD0] hover:border-sage cursor-pointer transition text-sm">
+          <input type="checkbox" class="w-4 h-4 accent-[#15803D] rounded" />
+          <span class="text-slateDark font-medium leading-tight">${c}</span>
+        </label>
+      `).join('');
       document.getElementById('improv-textarea').value = '';
       document.getElementById('improv-model-de').textContent = sc.modelDe;
       document.getElementById('improv-model-fr').textContent = `« ${sc.modelFr} »`;
@@ -1041,81 +979,184 @@
     }
 
     // =========================================================================
-    // 7. GARDE-MANGER (TIROIR VOCABULAIRE)
+    // 6. LES LEÇONS (32 FICHES + MODALE)
+    // =========================================================================
+
+    function renderLessonThemes() {
+      const container = document.getElementById('lesson-themes-container');
+      container.innerHTML = '';
+      LESSON_THEMES.forEach(theme => {
+        const key = theme === 'Toutes' ? 'ALL' : theme;
+        const active = state.lessonTheme === key;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+          active ? 'bg-sage text-cream border-sage shadow-sm' : 'bg-cream text-slateSoft border-[#E2D9CB] hover:text-slateDark'
+        }`;
+        btn.textContent = theme;
+        btn.addEventListener('click', () => {
+          state.lessonTheme = key;
+          renderLessonThemes();
+          renderLessons();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderLessons() {
+      const grid = document.getElementById('lessons-grid');
+      const filtered = GRAMMAR_LESSONS.filter(l => {
+        const levelOk = state.level === 'ALL' || l.level === state.level;
+        const themeOk = state.lessonTheme === 'ALL' || l.theme === state.lessonTheme;
+        return levelOk && themeOk;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white border border-[#E5DDD0] rounded-2xl p-8 text-center text-sm text-slateSoft">Aucune leçon ne correspond à ces filtres.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(lesson => {
+        const mastered = state.masteredLessons.has(lesson.id);
+        return `
+          <article class="bg-white border ${mastered ? 'border-sage ring-1 ring-sage/20' : 'border-[#E5DDD0]'} rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4 hover:shadow-md transition">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slateDark text-cream">${lesson.level}</span>
+                ${mastered ? '<span class="text-xs font-bold text-sage">✓ Maîtrisée</span>' : ''}
+              </div>
+              <span class="inline-block text-[11px] font-semibold text-terracotta">${lesson.theme}</span>
+              <h3 class="font-serif font-bold text-base sm:text-lg text-slateDark leading-snug">${lesson.title}</h3>
+              <p class="text-xs text-slateSoft leading-relaxed line-clamp-2">${lesson.reflex}</p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-3 border-t border-linen">
+              <button data-open="${lesson.id}" class="open-lesson-btn text-xs font-semibold text-slateDark hover:text-terracotta underline underline-offset-2">
+                Ouvrir la fiche
+              </button>
+              ${lesson.ruleId ? `<button data-rule="${lesson.ruleId}" class="practice-lesson-btn bg-terracotta hover:bg-terracottaHover text-cream text-xs font-semibold px-3 py-1.5 rounded-xl transition">Tester en Recette</button>` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.open-lesson-btn').forEach(btn => btn.addEventListener('click', () => openLessonModal(btn.dataset.open)));
+      grid.querySelectorAll('.practice-lesson-btn').forEach(btn => btn.addEventListener('click', () => jumpToRecipeWithRule(btn.dataset.rule)));
+    }
+
+    function openLessonModal(lessonId) {
+      const lesson = GRAMMAR_LESSONS.find(l => l.id === lessonId);
+      if (!lesson) return;
+      state.activeModalLessonId = lesson.id;
+
+      document.getElementById('modal-level').textContent = lesson.level;
+      document.getElementById('modal-theme').textContent = lesson.theme;
+      document.getElementById('modal-title').textContent = lesson.title;
+      document.getElementById('modal-reflex').textContent = lesson.reflex;
+      document.getElementById('modal-rule').textContent = lesson.rule;
+      document.getElementById('modal-trap').textContent = lesson.trap;
+
+      document.getElementById('modal-examples').innerHTML = lesson.ex.map(([de, fr]) => `
+        <div class="bg-sageLight/50 border border-[#86EFAC] rounded-xl p-3">
+          <p class="font-serif font-bold text-slateDark text-sm sm:text-base">${de}</p>
+          <p class="text-xs text-slateSoft italic mt-0.5">« ${fr} »</p>
+        </div>
+      `).join('');
+
+      const masterBtn = document.getElementById('modal-master-btn');
+      const isMastered = state.masteredLessons.has(lesson.id);
+      masterBtn.textContent = isMastered ? '✓ Maîtrisée (retirer)' : 'Marquer comme maîtrisée';
+      masterBtn.className = isMastered
+        ? 'px-4 py-2.5 rounded-xl text-sm font-semibold bg-sage text-cream transition'
+        : 'px-4 py-2.5 rounded-xl text-sm font-semibold border border-sage text-sage hover:bg-sageLight transition';
+
+      const practiceBtn = document.getElementById('modal-practice-btn');
+      if (lesson.ruleId) {
+        practiceBtn.classList.remove('hidden');
+      } else {
+        practiceBtn.classList.add('hidden');
+      }
+
+      const backdrop = document.getElementById('lesson-modal-backdrop');
+      backdrop.classList.remove('hidden');
+      backdrop.classList.add('flex');
+    }
+
+    function closeLessonModal() {
+      const backdrop = document.getElementById('lesson-modal-backdrop');
+      backdrop.classList.add('hidden');
+      backdrop.classList.remove('flex');
+      state.activeModalLessonId = null;
+    }
+
+    function jumpToRecipeWithRule(ruleId) {
+      closeLessonModal();
+      state.activeRules = new Set([ruleId]);
+      renderRules();
+      switchTab('recipe');
+      loadNewChallenge();
+      showToast('Défi chargé depuis la leçon !', '📖');
+    }
+
+    // =========================================================================
+    // 7. GARDE-MANGER & ONGLETS
     // =========================================================================
 
     function renderPantry(filter = '') {
       const container = document.getElementById('pantry-content');
       const q = filter.toLowerCase().trim();
       container.innerHTML = '';
-
       PANTRY_DATA.forEach(group => {
-        const items = group.items.filter(it =>
-          !q || it.de.toLowerCase().includes(q) || it.fr.toLowerCase().includes(q)
-        );
-        if (items.length === 0) return;
-
-        const section = document.createElement('div');
-        section.className = 'space-y-2';
-        section.innerHTML = `
-          <h3 class="text-xs font-bold uppercase tracking-wider text-sage border-b border-[#E5DACB] pb-1">${group.category}</h3>
-          <div class="divide-y divide-[#EFE7DB]">
+        const items = group.items.filter(it => !q || it.de.toLowerCase().includes(q) || it.fr.toLowerCase().includes(q));
+        if (!items.length) return;
+        const div = document.createElement('div');
+        div.className = 'space-y-2';
+        div.innerHTML = `
+          <h3 class="text-xs font-bold uppercase tracking-wider text-sage border-b border-[#E5DDD0] pb-1">${group.category}</h3>
+          <div class="divide-y divide-linen">
             ${items.map(it => `
               <div class="py-2 flex items-start justify-between gap-2 text-sm">
                 <div>
                   <p class="font-bold text-slateDark">${it.de}</p>
                   <p class="text-xs text-slateSoft">${it.fr}</p>
                 </div>
-                <span class="text-[11px] bg-white border border-[#E5DACB] px-2 py-0.5 rounded-md text-slateSoft shrink-0">${it.note}</span>
+                <span class="text-[11px] bg-white border border-[#E5DDD0] px-2 py-0.5 rounded-md text-slateSoft shrink-0">${it.note}</span>
               </div>
             `).join('')}
           </div>
         `;
-        container.appendChild(section);
+        container.appendChild(div);
       });
     }
 
-    function openPantry() {
-      document.getElementById('pantry-backdrop').classList.remove('hidden');
-      document.getElementById('pantry-drawer').classList.remove('translate-x-full');
-    }
-
-    function closePantry() {
-      document.getElementById('pantry-backdrop').classList.add('hidden');
-      document.getElementById('pantry-drawer').classList.add('translate-x-full');
+    function switchTab(name) {
+      const map = { recipe: 'tab-recipe', service: 'tab-service', lessons: 'tab-lessons' };
+      const views = { recipe: 'view-recipe', service: 'view-service', lessons: 'view-lessons' };
+      Object.keys(map).forEach(k => {
+        document.getElementById(map[k]).className = k === name
+          ? 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-white text-slateDark shadow-sm'
+          : 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slateSoft hover:text-slateDark';
+        document.getElementById(views[k]).classList.toggle('hidden', k !== name);
+      });
     }
 
     // =========================================================================
-    // 8. INITIALISATION & ÉCOUTEURS D'ÉVÉNEMENTS
+    // 8. INITIALISATION
     // =========================================================================
 
     document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      updateStatsUI();
       renderRules();
+      renderLessonThemes();
+      renderLessons();
       loadNewChallenge();
       loadRandomImprov();
       renderPantry();
 
-      // Onglets
-      const tabRecipe = document.getElementById('tab-recipe');
-      const tabService = document.getElementById('tab-service');
-      const viewRecipe = document.getElementById('view-recipe');
-      const viewService = document.getElementById('view-service');
+      document.getElementById('tab-recipe').addEventListener('click', () => switchTab('recipe'));
+      document.getElementById('tab-service').addEventListener('click', () => switchTab('service'));
+      document.getElementById('tab-lessons').addEventListener('click', () => switchTab('lessons'));
 
-      tabRecipe.addEventListener('click', () => {
-        tabRecipe.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-white text-slateDark shadow-sm';
-        tabService.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slateSoft hover:text-slateDark';
-        viewRecipe.classList.remove('hidden');
-        viewService.classList.add('hidden');
-      });
-
-      tabService.addEventListener('click', () => {
-        tabService.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 bg-white text-slateDark shadow-sm';
-        tabRecipe.className = 'tab-btn px-4 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-2 text-slateSoft hover:text-slateDark';
-        viewService.classList.remove('hidden');
-        viewRecipe.classList.add('hidden');
-      });
-
-      // Sélecteur de niveau
       document.querySelectorAll('.level-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.level-btn').forEach(b => {
@@ -1124,45 +1165,27 @@
           btn.className = 'level-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slateDark text-cream transition';
           state.level = btn.dataset.level;
           renderRules();
+          renderLessons();
         });
       });
 
-      // Actions sur les règles
-      document.getElementById('select-all-rules').addEventListener('click', () => {
-        state.activeRules = new Set(RULES.map(r => r.id));
-        renderRules();
-      });
-
-      document.getElementById('clear-rules').addEventListener('click', () => {
-        state.activeRules.clear();
-        renderRules();
-      });
-
-      // Boutons Mode 1
+      document.getElementById('select-all-rules').addEventListener('click', () => { state.activeRules = new Set(RULES.map(r => r.id)); renderRules(); });
+      document.getElementById('clear-rules').addEventListener('click', () => { state.activeRules.clear(); renderRules(); });
       document.getElementById('generate-btn').addEventListener('click', loadNewChallenge);
       document.getElementById('next-btn').addEventListener('click', loadNewChallenge);
       document.getElementById('check-btn').addEventListener('click', checkAnswer);
-
-      document.getElementById('user-input').addEventListener('keydown', e => {
-        if (e.key === 'Enter') checkAnswer();
-      });
+      document.getElementById('user-input').addEventListener('keydown', e => { if (e.key === 'Enter') checkAnswer(); });
 
       document.getElementById('toggle-reflex-btn').addEventListener('click', () => {
         const box = document.getElementById('reflex-box');
-        const label = document.getElementById('toggle-reflex-label');
-        const isHidden = box.classList.contains('hidden');
+        const hidden = box.classList.contains('hidden');
         box.classList.toggle('hidden');
-        label.textContent = isHidden ? 'Masquer le réflexe FR vs DE' : 'Voir le réflexe FR vs DE';
+        document.getElementById('toggle-reflex-label').textContent = hidden ? 'Masquer le réflexe FR vs DE' : 'Voir le réflexe FR vs DE';
       });
-
-      document.getElementById('toggle-hint-btn').addEventListener('click', () => {
-        document.getElementById('hint-box').classList.toggle('hidden');
-      });
-
+      document.getElementById('toggle-hint-btn').addEventListener('click', () => document.getElementById('hint-box').classList.toggle('hidden'));
       document.getElementById('copy-solution-btn').addEventListener('click', () => {
-        const text = document.getElementById('solution-text').textContent;
         const temp = document.createElement('textarea');
-        temp.value = text;
+        temp.value = document.getElementById('solution-text').textContent;
         document.body.appendChild(temp);
         temp.select();
         document.execCommand('copy');
@@ -1170,34 +1193,44 @@
         showToast('Solution copiée !', '📋');
       });
 
-      // Caractères allemands (Mode 1 & Mode 2)
-      document.querySelectorAll('.umlaut-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          insertAtCursor(document.getElementById('user-input'), btn.dataset.char);
-        });
-      });
+      document.querySelectorAll('.umlaut-btn').forEach(b => b.addEventListener('click', () => insertAtCursor(document.getElementById('user-input'), b.dataset.char)));
+      document.querySelectorAll('.umlaut-improv-btn').forEach(b => b.addEventListener('click', () => insertAtCursor(document.getElementById('improv-textarea'), b.dataset.char)));
 
-      document.querySelectorAll('.umlaut-improv-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          insertAtCursor(document.getElementById('improv-textarea'), btn.dataset.char);
-        });
-      });
-
-      // Boutons Mode 2 (Impro)
       document.getElementById('draw-improv-btn').addEventListener('click', loadRandomImprov);
-      document.getElementById('toggle-improv-model-btn').addEventListener('click', () => {
-        document.getElementById('improv-model-box').classList.toggle('hidden');
-      });
+      document.getElementById('toggle-improv-model-btn').addEventListener('click', () => document.getElementById('improv-model-box').classList.toggle('hidden'));
       document.getElementById('validate-improv-btn').addEventListener('click', () => {
         state.score += 1;
         state.streak += 1;
-        document.getElementById('stat-score').textContent = state.score;
-        document.getElementById('stat-streak').textContent = state.streak;
+        updateStatsUI();
+        saveState();
         showToast('Session d\'impro validée (+1) !', '🔥');
       });
 
-      // Garde-manger
-      document.getElementById('open-pantry-btn').addEventListener('click', openPantry);
+      document.getElementById('close-lesson-modal').addEventListener('click', closeLessonModal);
+      document.getElementById('lesson-modal-backdrop').addEventListener('click', e => { if (e.target.id === 'lesson-modal-backdrop') closeLessonModal(); });
+      document.getElementById('modal-master-btn').addEventListener('click', () => {
+        const id = state.activeModalLessonId;
+        if (!id) return;
+        if (state.masteredLessons.has(id)) state.masteredLessons.delete(id);
+        else { state.masteredLessons.add(id); showToast('Leçon maîtrisée !', '🏅'); }
+        saveState();
+        updateStatsUI();
+        renderLessons();
+        openLessonModal(id);
+      });
+      document.getElementById('modal-practice-btn').addEventListener('click', () => {
+        const lesson = GRAMMAR_LESSONS.find(l => l.id === state.activeModalLessonId);
+        if (lesson && lesson.ruleId) jumpToRecipeWithRule(lesson.ruleId);
+      });
+
+      document.getElementById('open-pantry-btn').addEventListener('click', () => {
+        document.getElementById('pantry-backdrop').classList.remove('hidden');
+        document.getElementById('pantry-drawer').classList.remove('translate-x-full');
+      });
+      const closePantry = () => {
+        document.getElementById('pantry-backdrop').classList.add('hidden');
+        document.getElementById('pantry-drawer').classList.add('translate-x-full');
+      };
       document.getElementById('close-pantry-btn').addEventListener('click', closePantry);
       document.getElementById('pantry-backdrop').addEventListener('click', closePantry);
       document.getElementById('pantry-search').addEventListener('input', e => renderPantry(e.target.value));
